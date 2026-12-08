@@ -49,12 +49,17 @@ export default function PackageContentInfoPanel({
       </div>
     );
   }
+  const isTemplate = packageData?.type === "template";
+
   return (
     <div className={styles.container}>
       <div className={styles.infoItem}>
-        <h3>Install</h3>
+        <h3>{isTemplate ? "Initialise" : "Install"}</h3>
         <p>
-          <code>apm install {packageData?.identifier}</code>
+          <code>
+            {isTemplate ? "apm init create" : "apm install"}{" "}
+            {packageData?.identifier}
+          </code>
           <svg
             className={styles.copyButton}
             aria-hidden="true"

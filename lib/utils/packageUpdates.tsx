@@ -91,6 +91,9 @@ const getDependencies = async (packageReq: any, includePrerelease: boolean): Pro
               },
             },
           });
+          if (p?.type === "template") {
+            throw new Error(`Package cannot depend on template package '${d.id}'`);
+          }
           return {
             where: {
               packageVersionId: {
