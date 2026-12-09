@@ -93,7 +93,7 @@ export default function Layout({
               <h2 className={styles.footerHeading}>Repository</h2>
               <ul className={styles.footerLinks}>
                 <li>
-                  <Link href="/packages">Browse All Packages</Link>
+                  <Link href="/packages?page=1">Browse All Packages</Link>
                 </li>
                 <li>
                   <Link href="/packages?type=ane">Native Extensions (ANE)</Link>

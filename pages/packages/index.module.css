@@ -61,3 +61,112 @@
   padding-top: 2rem;
   padding-bottom: 4.5rem;
 }
+
+/* Idle Search Prompt */
+.idleState {
+  max-width: 620px;
+  margin: 1.5rem auto;
+  padding: 2.75rem 2rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.idleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  margin-bottom: 1rem;
+}
+
+.idleTitle {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.idleDesc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin: 0 auto 1.65rem;
+  max-width: 460px;
+}
+
+.idleDesc kbd {
+  font-size: 0.82em;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.idleActions {
+  margin-bottom: 1.5rem;
+}
+
+.browseAllBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease;
+}
+
+.browseAllBtn:hover {
+  background: var(--accent-hover);
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.suggestionsLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.suggestionChips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.suggestionChip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.suggestionChip:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}

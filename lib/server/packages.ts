@@ -1,6 +1,32 @@
 import prisma from "lib/prisma";
 import { processPackageData, processPackageDataArray } from "lib/utils/processPackageData";
+import { buildPackageTypeWhere } from "lib/utils/packageTypeFilter";
 import type { Package } from "types/model";
+
+export type PackageSortOption = "downloads" | "updated" | "name";
+
+export interface PaginatedPackagesResult {
+  packages: Package[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  sort: PackageSortOption;
+}
+
+export const DEFAULT_PAGE_SIZE = 20;
+
+export function parseSortOption(raw: unknown): PackageSortOption {
+  if (raw === "updated" || raw === "name" || raw === "downloads") {
+    return raw;
+  }
+  return "downloads";
+}
+
+export function parsePageNumber(raw: unknown): number {
+  const parsed = Number.parseInt(typeof raw === "string" ? raw : "", 10);
+  return Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+}
 
 export interface RepositoryHighlights {
   totalPackages: number;
@@ -280,5 +306,147 @@ export async function getPackageWithSelectedVersion(
   } catch (err) {
     console.error("Failed to fetch package version:", identifier, version, err);
     return { packageData: null, allVersions: [] };
+  }
+}
+
+export async function searchPackagesPaginated(options: {
+  query?: string;
+  tag?: string;
+  type?: string;
+  page?: number;
+  pageSize?: number;
+  sort?: PackageSortOption;
+}): Promise<PaginatedPackagesResult> {
+  const {
+    query,
+    tag,
+    type,
+    page = 1,
+    pageSize = DEFAULT_PAGE_SIZE,
+    sort = "downloads",
+  } = options;
+
+  const trimmedQuery = query?.trim() ?? "";
+  const trimmedTag = tag?.trim() ?? "";
+  const typeWhere = buildPackageTypeWhere(
+    type && type !== "all" ? type : undefined,
+    "true"
+  );
+
+  try {
+    let tagPackageIndexes: number[] = [];
+    if (trimmedTag.length > 0) {
+      const tags = await prisma.tag.findMany({
+        where: { name: { contains: trimmedTag } },
+        select: {
+          packages: { select: { index: true } },
+        },
+      });
+      tagPackageIndexes = tags.flatMap((t) => t.packages.map((p) => p.index));
+    }
+
+    const orConditions: Record<string, unknown>[] = [];
+    if (trimmedQuery.length > 0) {
+      orConditions.push(
+        { name: { contains: trimmedQuery } },
+        { identifier: { contains: trimmedQuery } },
+        { description: { contains: trimmedQuery } },
+        { readme: { contains: trimmedQuery } },
+        { tags: { some: { name: trimmedQuery } } }
+      );
+    }
+    if (trimmedTag.length > 0) {
+      orConditions.push({ index: { in: tagPackageIndexes } });
+    }
+
+    const where = {
+      published: true,
+      ...typeWhere,
+      ...(orConditions.length > 0 ? { OR: orConditions } : {}),
+    };
+
+    const total = await prisma.package.count({ where });
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(Math.max(1, page), totalPages);
+    const skip = (safePage - 1) * pageSize;
+
+    const orderBy =
+      sort === "name"
+        ? [{ name: "asc" as const }]
+        : sort === "updated"
+          ? [{ publishedAt: "desc" as const }, { name: "asc" as const }]
+          : [
+              { analytics: { downloads: "desc" as const } },
+              { publishedAt: "desc" as const },
+            ];
+
+    const rows = await prisma.package.findMany({
+      where,
+      select: {
+        name: true,
+        description: true,
+        identifier: true,
+        url: true,
+        docUrl: true,
+        type: true,
+        published: true,
+        publishedAt: true,
+        purchaseUrl: true,
+        publisher: { select: { name: true, url: true } },
+        analytics: {
+          select: { downloads: true, installs: true, uninstalls: true },
+        },
+        tags: { select: { name: true } },
+        versions: {
+          where: {
+            published: true,
+            status: { notIn: ["prerelease", "discontinued"] },
+          },
+          orderBy: { publishedAt: "desc" },
+          take: 1,
+          select: {
+            version: true,
+            published: true,
+            status: true,
+            publishedAt: true,
+            sourceUrl: true,
+            checksum: true,
+          },
+        },
+      },
+      orderBy,
+      skip,
+      take: pageSize,
+    });
+
+    const packages: Package[] = rows.map((row) => ({
+      ...row,
+      readme: null,
+      publishedAt: row.publishedAt.toISOString(),
+      tags: row.tags.map((t) => t.name),
+      versions: row.versions.map((v) => ({
+        ...v,
+        publishedAt: v.publishedAt.toISOString(),
+      })),
+    }));
+
+    return {
+      packages,
+      total,
+      page: safePage,
+      pageSize,
+      totalPages,
+      sort,
+    };
+  } catch (err) {
+    console.error("Failed to run paginated package search:", err);
+    return {
+      packages: [],
+      total: 0,
+      page: 1,
+      pageSize,
+      totalPages: 1,
+      sort,
+    };
   }
 }

@@ -1,31 +1,65 @@
+import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Layout from "components/layout/Layout";
 import SearchResults from "components/packages/SearchResults";
-import { useSearchPackages } from "lib/queries";
+import {
+  DEFAULT_PAGE_SIZE,
+  parsePageNumber,
+  parseSortOption,
+  searchPackagesPaginated,
+  type PackageSortOption,
+  type PaginatedPackagesResult,
+} from "lib/server/packages";
 import styles from "./index.module.css";
 
-export default function TagPackagesPage() {
-  const router = useRouter();
-  const tag = typeof router.query.tag === "string" ? router.query.tag : "";
+interface TagPackagesPageProps {
+  tag: string;
+  sort: PackageSortOption;
+  result: PaginatedPackagesResult;
+}
 
-  const { packages, isLoading, isError } = useSearchPackages({
-    tag: tag || undefined,
-    ready: router.isReady && Boolean(tag),
-  });
+export default function TagPackagesPage({
+  tag,
+  sort,
+  result,
+}: TagPackagesPageProps) {
+  const router = useRouter();
+
+  const buildUrl = (overrides: {
+    page?: number;
+    sort?: PackageSortOption;
+  }) => {
+    const nextSort = overrides.sort ?? sort;
+    const nextPage = overrides.page;
+    const params = new URLSearchParams();
+    if (nextSort !== "downloads") params.set("sort", nextSort);
+    if (nextPage && nextPage > 1) params.set("page", String(nextPage));
+    const qs = params.toString();
+    const base = `/tags/${encodeURIComponent(tag)}`;
+    return qs ? `${base}?${qs}` : base;
+  };
+
+  const handleSortChange = (nextSort: PackageSortOption) => {
+    void router.push(buildUrl({ sort: nextSort, page: 1 }));
+  };
 
   return (
     <Layout
-      title={tag ? `#${tag} Packages` : "Packages by Tag"}
+      title={
+        result.page > 1
+          ? `#${tag} Packages — Page ${result.page}`
+          : `#${tag} Packages`
+      }
       description={`Browse AIR packages tagged with #${tag} on repository.airsdk.dev.`}
     >
       <section className={styles.banner}>
         <div className="pageContainer">
           <div className={styles.breadcrumb}>
-            <Link href="/packages">← All Packages</Link>
+            <Link href="/packages?page=1">← All Packages</Link>
           </div>
           <h1 className={styles.title}>
-            Packages tagged <span className={styles.tagBadge}>#{tag || "…"}</span>
+            Packages tagged <span className={styles.tagBadge}>#{tag}</span>
           </h1>
           <p className={styles.subtitle}>
             Explore ANEs, SWCs, source libraries, and templates matching this
@@ -36,12 +70,46 @@ export default function TagPackagesPage() {
 
       <section className={`pageContainer ${styles.resultsSection}`}>
         <SearchResults
-          tag={tag || undefined}
-          packages={packages}
-          isLoading={isLoading}
-          isError={isError}
+          tag={tag}
+          packages={result.packages}
+          total={result.total}
+          page={result.page}
+          pageSize={result.pageSize}
+          totalPages={result.totalPages}
+          sort={result.sort}
+          onSortChange={handleSortChange}
+          buildPageHref={(targetPage) => buildUrl({ page: targetPage })}
+          isLoading={false}
+          isError={false}
         />
       </section>
     </Layout>
   );
 }
+
+export const getServerSideProps: GetServerSideProps<
+  TagPackagesPageProps
+> = async ({ params, query }) => {
+  const tag = typeof params?.tag === "string" ? params.tag.trim() : "";
+  if (!tag) {
+    return { notFound: true };
+  }
+
+  const page = parsePageNumber(query.page);
+  const sort = parseSortOption(query.sort);
+
+  const result = await searchPackagesPaginated({
+    tag,
+    page,
+    pageSize: DEFAULT_PAGE_SIZE,
+    sort,
+  });
+
+  return {
+    props: {
+      tag,
+      sort,
+      result,
+    },
+  };
+};

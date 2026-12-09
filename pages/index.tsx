@@ -159,7 +159,7 @@ export default function HomePage({ highlights }: HomePageProps) {
                     {item.label}
                   </Link>
                 ))}
-                <Link href="/packages" className={styles.quickAll}>
+                <Link href="/packages?page=1" className={styles.quickAll}>
                   Browse all →
                 </Link>
               </div>
@@ -351,7 +351,7 @@ export default function HomePage({ highlights }: HomePageProps) {
                 <span className={styles.sectionKicker}>Package Registry</span>
                 <h2 className={styles.sectionTitle}>Popular AIR Packages</h2>
               </div>
-              <Link href="/packages" className={styles.viewAllLink}>
+              <Link href="/packages?page=1" className={styles.viewAllLink}>
                 Explore all {highlights.totalPackages} packages →
               </Link>
             </div>

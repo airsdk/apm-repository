@@ -68,6 +68,16 @@ export default function SearchResult({ packageData }: { packageData: Package }) 
               <span>by {packageData.publisher.name}</span>
             </>
           )}
+          {packageData.analytics && packageData.analytics.downloads > 0 && (
+            <>
+              <span className={styles.dot} aria-hidden="true">
+                ·
+              </span>
+              <span className={styles.downloads}>
+                ↓ {packageData.analytics.downloads.toLocaleString()}
+              </span>
+            </>
+          )}
         </div>
 
         {tags.length > 0 && (

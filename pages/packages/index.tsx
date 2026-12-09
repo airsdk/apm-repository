@@ -1,49 +1,91 @@
+import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Layout from "components/layout/Layout";
 import SearchBar from "components/search/SearchBar";
 import SearchResults from "components/packages/SearchResults";
-import { useSearchPackages } from "lib/queries";
+import {
+  DEFAULT_PAGE_SIZE,
+  parsePageNumber,
+  parseSortOption,
+  searchPackagesPaginated,
+  type PackageSortOption,
+  type PaginatedPackagesResult,
+} from "lib/server/packages";
 import styles from "./index.module.css";
 
 const TYPE_FILTERS = [
-  { id: "all", label: "All Packages" },
+  { id: "all", label: "All Types" },
   { id: "ane", label: "ANEs" },
   { id: "swc", label: "SWC Libraries" },
   { id: "src", label: "Source" },
   { id: "template", label: "Templates" },
 ];
 
-export default function PackagesPage() {
+const SUGGESTED_SEARCHES = [
+  "starling",
+  "adverts",
+  "firebase",
+  "inappbilling",
+  "notifications",
+  "webview",
+  "share",
+  "camera",
+];
+
+interface PackagesPageProps {
+  query: string;
+  activeType: string;
+  sort: PackageSortOption;
+  result: PaginatedPackagesResult | null;
+}
+
+export default function PackagesPage({
+  query,
+  activeType,
+  sort,
+  result,
+}: PackagesPageProps) {
   const router = useRouter();
-  const q = typeof router.query.q === "string" ? router.query.q : "";
-  const rawType =
-    typeof router.query.type === "string"
-      ? router.query.type.toLowerCase()
-      : "all";
-  const activeType = TYPE_FILTERS.some((t) => t.id === rawType)
-    ? rawType
-    : "all";
+  const hasResults = result !== null;
 
-  const { packages, isLoading, isError } = useSearchPackages({
-    query: q || undefined,
-    type: activeType === "all" ? undefined : activeType,
-    ready: router.isReady,
-  });
+  const buildUrl = (overrides: {
+    q?: string;
+    type?: string;
+    page?: number | null;
+    sort?: PackageSortOption;
+  }) => {
+    const nextQ = overrides.q !== undefined ? overrides.q : query;
+    const nextType = overrides.type !== undefined ? overrides.type : activeType;
+    const nextSort = overrides.sort !== undefined ? overrides.sort : sort;
+    const nextPage = overrides.page;
 
-  const buildFilterHref = (typeId: string) => {
     const params = new URLSearchParams();
-    if (q.trim()) params.set("q", q.trim());
-    if (typeId !== "all") params.set("type", typeId);
+    if (nextQ.trim()) params.set("q", nextQ.trim());
+    if (nextType && nextType !== "all") params.set("type", nextType);
+    if (nextSort && nextSort !== "downloads") params.set("sort", nextSort);
+    if (nextPage && nextPage >= 1) params.set("page", String(nextPage));
+
     const qs = params.toString();
     return qs ? `/packages?${qs}` : "/packages";
   };
 
-  const pageTitle = q
-    ? `Search: ${q}`
+  const handleSortChange = (nextSort: PackageSortOption) => {
+    void router.push(
+      buildUrl({
+        sort: nextSort,
+        page: query || activeType !== "all" ? null : 1,
+      })
+    );
+  };
+
+  const pageTitle = query
+    ? `Search: ${query}`
     : activeType === "template"
       ? "Project Templates"
-      : "Browse Packages";
+      : hasResults
+        ? `Browse Packages — Page ${result.page}`
+        : "Search Packages";
 
   return (
     <Layout
@@ -63,15 +105,16 @@ export default function PackagesPage() {
               <p className={styles.subtitle}>
                 {activeType === "template"
                   ? "Bootstrap a complete AIR project with apm init create <identifier>."
-                  : "Discover native extensions, compiled SWC libraries, ActionScript source packages, and starter templates."}
+                  : "Search native extensions, compiled SWC libraries, ActionScript source packages, and starter templates."}
               </p>
             </div>
 
             <div className={styles.searchWrap}>
               <SearchBar
                 variant="page"
-                text={q}
+                text={query}
                 typeFilter={activeType}
+                autoFocus={!hasResults}
               />
             </div>
 
@@ -81,10 +124,15 @@ export default function PackagesPage() {
             >
               {TYPE_FILTERS.map((filter) => {
                 const isActive = activeType === filter.id;
+                const href = buildUrl({
+                  type: filter.id,
+                  page:
+                    filter.id === "all" && !query && hasResults ? 1 : null,
+                });
                 return (
                   <Link
                     key={filter.id}
-                    href={buildFilterHref(filter.id)}
+                    href={href}
                     className={styles.filterPill}
                     aria-current={isActive ? "true" : undefined}
                   >
@@ -98,14 +146,112 @@ export default function PackagesPage() {
       </section>
 
       <section className={`pageContainer ${styles.resultsSection}`}>
-        <SearchResults
-          query={q || undefined}
-          typeFilter={activeType}
-          packages={packages}
-          isLoading={isLoading}
-          isError={isError}
-        />
+        {hasResults ? (
+          <SearchResults
+            query={query || undefined}
+            typeFilter={activeType}
+            packages={result.packages}
+            total={result.total}
+            page={result.page}
+            pageSize={result.pageSize}
+            totalPages={result.totalPages}
+            sort={result.sort}
+            onSortChange={handleSortChange}
+            buildPageHref={(targetPage) => buildUrl({ page: targetPage })}
+            isLoading={false}
+            isError={false}
+          />
+        ) : (
+          <div className={styles.idleState}>
+            <div className={styles.idleIcon} aria-hidden="true">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <h2 className={styles.idleTitle}>Search for an AIR package</h2>
+            <p className={styles.idleDesc}>
+              Enter a package name, identifier, or keyword above and press{" "}
+              <kbd>Enter</kbd>, pick a package type filter, or browse the
+              paginated directory.
+            </p>
+
+            <div className={styles.idleActions}>
+              <Link href="/packages?page=1" className={styles.browseAllBtn}>
+                Browse all packages →
+              </Link>
+            </div>
+
+            <div className={styles.suggestions} aria-label="Suggested searches">
+              <span className={styles.suggestionsLabel}>Popular searches:</span>
+              <div className={styles.suggestionChips}>
+                {SUGGESTED_SEARCHES.map((term) => (
+                  <Link
+                    key={term}
+                    href={`/packages?q=${encodeURIComponent(term)}`}
+                    className={styles.suggestionChip}
+                  >
+                    {term}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </Layout>
   );
 }
+
+export const getServerSideProps: GetServerSideProps<PackagesPageProps> = async ({
+  query: urlQuery,
+}) => {
+  const q = typeof urlQuery.q === "string" ? urlQuery.q.trim() : "";
+  const rawType =
+    typeof urlQuery.type === "string" ? urlQuery.type.toLowerCase() : "all";
+  const activeType = TYPE_FILTERS.some((t) => t.id === rawType)
+    ? rawType
+    : "all";
+  const sort = parseSortOption(urlQuery.sort);
+  const hasExplicitPage = typeof urlQuery.page === "string" && urlQuery.page.length > 0;
+  const page = parsePageNumber(urlQuery.page);
+
+  const shouldSearch = q.length > 0 || activeType !== "all" || hasExplicitPage;
+
+  if (!shouldSearch) {
+    return {
+      props: {
+        query: "",
+        activeType: "all",
+        sort,
+        result: null,
+      },
+    };
+  }
+
+  const result = await searchPackagesPaginated({
+    query: q || undefined,
+    type: activeType === "all" ? undefined : activeType,
+    page,
+    pageSize: DEFAULT_PAGE_SIZE,
+    sort,
+  });
+
+  return {
+    props: {
+      query: q,
+      activeType,
+      sort,
+      result,
+    },
+  };
+};
