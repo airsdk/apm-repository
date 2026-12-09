@@ -105,6 +105,12 @@ export default function PackageContent({
         <span className={styles.version}>
           v{packageData.versions[0].version}
         </span>
+        {packageData.type === "template" && (
+          <>
+            &nbsp; - &nbsp;
+            <span>Template</span>
+          </>
+        )}
         &nbsp; - &nbsp;
         <span>{hasPublicLicense(packageData) ? "Public" : "Private"}</span>
         &nbsp; - &nbsp;

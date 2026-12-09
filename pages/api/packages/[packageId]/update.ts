@@ -1,8 +1,19 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import prisma from "../../../../lib/prisma";
+import { ApiError } from "lib/errors";
 import type { Platform, Publisher } from "../../../../generated/prisma/client";
 import { createNewPackage, getDependencies, getPublisher, updateExistingPackage } from "lib/utils/packageUpdates";
 
+
+const VALID_PACKAGE_TYPES = ["ane", "swc", "src", "template"];
+
+const validatePackageType = (packageType: unknown): string | null => {
+  if (typeof packageType !== "string") {
+    return null;
+  }
+  const normalized = packageType.trim().toLowerCase();
+  return VALID_PACKAGE_TYPES.includes(normalized) ? normalized : null;
+};
 
 const validatePlatform = (platform: Platform | string) => {
   if (platform === null || platform === undefined) {
@@ -83,6 +94,25 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     });
   }
 
+  // Validate package type
+  const validatedType = validatePackageType(packageReq?.type);
+  if (validatedType === null) {
+    return res.status(400).json({
+      packageId: String(packageId),
+      success: false,
+      message: `Invalid package type. Must be one of: ${VALID_PACKAGE_TYPES.join(", ")}`,
+    });
+  }
+  packageReq.type = validatedType;
+
+  if (publisher!.packages.length > 0 && publisher!.packages[0].type !== packageReq.type) {
+    return res.status(400).json({
+      packageId: String(packageId),
+      success: false,
+      message: `Cannot change package type from '${publisher!.packages[0].type}' to '${packageReq.type}'`,
+    });
+  }
+
   // Validate published date
   var publishedAt = new Date().toISOString();
   if (packageReq.publishedAt.length > 0) {
@@ -144,7 +174,19 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     .filter((p: any) => validatePlatform(p.platform));
 
   // Determine dependencies
-  let dependencies = await getDependencies(packageReq, includePrerelease);
+  let dependencies;
+  try {
+    dependencies = await getDependencies(packageReq, includePrerelease);
+  } catch (e: unknown) {
+    if (e instanceof ApiError) {
+      return res.status(e.statusCode).json({
+        packageId: String(packageId),
+        success: false,
+        message: e.message,
+      });
+    }
+    throw e;
+  }
 
   if (publisher!.packages.length > 0) {
     const packageNewResult = await updateExistingPackage(

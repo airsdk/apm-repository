@@ -6,19 +6,26 @@ const fetcher = (input: RequestInfo, init: RequestInit) =>
 
 export function findMany(
   searchQuery?: string,
-  tag?: string
+  tag?: string,
+  type?: string
 ): {
   packages: Array<Package> | undefined;
   isLoading: boolean;
   isError: boolean;
 } {
-  if (searchQuery === undefined && tag === undefined)
+  if (searchQuery === undefined && tag === undefined && type === undefined)
     return { packages: undefined, isLoading: true, isError: false };
-  
-  const query =
-    `/api/search/?` +
-    (searchQuery !== undefined ? "q=" + searchQuery : "") +
-    (tag !== undefined ? "t=" + tag : "");
+
+  const params = new URLSearchParams();
+  if (searchQuery !== undefined) params.set("q", searchQuery);
+  if (tag !== undefined) params.set("t", tag);
+  if (type !== undefined) {
+    params.set("type", type);
+  } else {
+    params.set("includeTemplates", "true");
+  }
+
+  const query = `/api/search/?${params.toString()}`;
 
   const { data, error } = useSWR<Array<Package>>(query, fetcher);
 
@@ -63,7 +70,7 @@ export function findVersion(
     return { data: undefined, isLoading: true, isError: false };
 
   const { data, error } = useSWR<Package>(
-    `/api/packages/${identifier}/${version}`,
+    `/api/packages/${identifier}/${version}?includeTemplates=true`,
     fetcher
   );
 

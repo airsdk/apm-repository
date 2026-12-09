@@ -1,10 +1,15 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import prisma from "../../../../../lib/prisma";
 import { processPackageData } from "lib/utils/processPackageData";
+import { buildPackageTypeWhere } from "lib/utils/packageTypeFilter";
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const packageId: string = String(req.query.packageId);
   const version: string = String(req.query.version);
+  const typeWhere = buildPackageTypeWhere(
+    req.query.type,
+    req.query.includeTemplates
+  );
   const includePrerelease: boolean =
     req.query.includePrerelease === undefined
       ? false
@@ -28,6 +33,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     where: {
       published: true,
       identifier: String(packageId),
+      ...typeWhere,
     },
     include: {
       publisher: { select: { name: true, url: true } },

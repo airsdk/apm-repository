@@ -7,7 +7,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const includePrerelease =
     req.query.includePrerelease === undefined
       ? false
-      : req.query.includePrerelease;
+      : req.query.includePrerelease == "true";
   var excludedStatusValues = ["discontinued"];
   if (!includePrerelease) excludedStatusValues.push("prerelease");
 
