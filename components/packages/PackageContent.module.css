@@ -88,6 +88,17 @@
   color: var(--badge-warn-text);
 }
 
+.standaloneBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--badge-src-bg);
+  color: var(--badge-src-text);
+  white-space: nowrap;
+}
+
 .statusBadge[data-status="discontinued"] {
   background: var(--badge-ane-bg);
   color: var(--badge-ane-text);

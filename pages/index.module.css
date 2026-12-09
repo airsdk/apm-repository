@@ -446,6 +446,177 @@
   white-space: nowrap;
 }
 
+.compareNote {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.compareNote code {
+  font-size: 0.86em;
+  background: var(--bg-muted);
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* Architecture & Reliability Grid */
+.archGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.archCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.archBadge {
+  align-self: flex-start;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 1rem;
+}
+
+.archTitle {
+  font-size: 1.1rem;
+  margin: 0 0 0.65rem;
+}
+
+.archDesc {
+  font-size: 0.91rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.archFooter {
+  margin-top: 1.75rem;
+}
+
+/* FAQ Accordion */
+.faqHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.faqHeader .sectionHeader {
+  margin-bottom: 0;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 880px;
+}
+
+.faqItem {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
+}
+
+.faqItem[open] {
+  border-color: var(--accent-border);
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.15rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary::before {
+  content: "";
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  flex-shrink: 0;
+  background-color: var(--accent-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faqSummary:dir(rtl)::before {
+  rotate: 90deg;
+}
+
+.faqItem[open] > .faqSummary::before {
+  rotate: 0deg;
+}
+
+.faqItem::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faqItem:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faqSummary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .faqItem::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.faqAnswer {
+  padding: 0 1.35rem 1.25rem 3.15rem;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.faqAnswer p {
+  margin: 0;
+}
+
 /* Spotlight Packages */
 .spotlightHeader {
   display: flex;
@@ -648,6 +819,7 @@
   }
 
   .featureGrid,
+  .archGrid,
   .packageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -671,9 +843,19 @@
   }
 
   .featureGrid,
+  .archGrid,
   .packageGrid,
   .templateGrid {
     grid-template-columns: 1fr;
+  }
+
+  .faqSummary {
+    padding: 1rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .faqAnswer {
+    padding: 0 1.1rem 1.1rem 2.75rem;
   }
 
   .section {

@@ -274,6 +274,27 @@
   color: var(--text-secondary);
 }
 
+.checksumHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.immutableLink {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--badge-src-text);
+  background: var(--badge-src-bg);
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.immutableLink:hover {
+  text-decoration: underline;
+}
+
 .checksumRow {
   display: flex;
   align-items: center;

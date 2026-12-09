@@ -72,6 +72,12 @@ export default function Layout({
               <h2 className={styles.footerHeading}>Documentation</h2>
               <ul className={styles.footerLinks}>
                 <li>
+                  <Link href="/docs/concept">Concept &amp; Architecture</Link>
+                </li>
+                <li>
+                  <Link href="/docs/faq">FAQ</Link>
+                </li>
+                <li>
                   <Link href="/docs/installation">Installation</Link>
                 </li>
                 <li>
@@ -155,7 +161,7 @@ export default function Layout({
 
           <div className={styles.footerBottom}>
             <span>
-              Built for the{" "}
+              MIT Open Source · Built for the{" "}
               <a
                 href="https://airsdk.dev"
                 target="_blank"

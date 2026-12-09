@@ -168,6 +168,11 @@ export default function PackageContent({
               <span className="typeBadge" data-type={packageData.type}>
                 {packageData.type}
               </span>
+              {depCount === 0 && packageData.type !== "template" && (
+                <span className={styles.standaloneBadge}>
+                  Standalone · 0 deps
+                </span>
+              )}
               {currentVersion.status &&
                 currentVersion.status !== "release" && (
                   <span

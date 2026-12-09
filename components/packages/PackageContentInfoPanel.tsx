@@ -242,7 +242,12 @@ export default function PackageContentInfoPanel({
 
           {currentVersion?.checksum && (
             <div className={styles.metaBlock}>
-              <dt>SHA-256 Checksum</dt>
+              <dt className={styles.checksumHeader}>
+                <span>SHA-256 Checksum</span>
+                <Link href="/policy#purpose" className={styles.immutableLink}>
+                  Immutable release
+                </Link>
+              </dt>
               <dd className={styles.checksumRow}>
                 <code id={checksumId} className={styles.checksum}>
                   {currentVersion.checksum}

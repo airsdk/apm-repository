@@ -24,8 +24,8 @@ const quickQueries = [
 
 const features = [
   {
-    title: "Automatic Dependency Resolution",
-    desc: "Install ANEs, SWCs, and ActionScript source libraries with SemVer conflict resolution. APM resolves transitive AndroidX, Play Services, and Core dependencies automatically.",
+    title: "Install-Time Conflict Detection",
+    desc: "Install standalone single-file ANEs, pure ActionScript SWCs, Gradle-backed Android extensions, or modular suites. SemVer checks catch version mismatches up front instead of letting silent overrides fail at runtime.",
     href: "/docs/projects-and-packages",
     cta: "Package management →",
     icon: (
@@ -39,7 +39,7 @@ const features = [
   },
   {
     title: "App Descriptor Generation",
-    desc: "Stop hand-merging brittle XML. Generate your AIR application descriptor with merged Android manifests, iOS & macOS InfoAdditions, Entitlements, Gradle versions, and extension IDs.",
+    desc: "Stop hand-maintaining 100+ lines of brittle XML across OS updates. Generate your AIR application descriptor with merged Android manifests, iOS & macOS InfoAdditions, Entitlements, Gradle settings, and extension IDs.",
     href: "/docs/generate",
     cta: "Descriptor merging →",
     icon: (
@@ -85,21 +85,20 @@ const features = [
     ),
   },
   {
-    title: "Integrated AIR SDK Manager",
-    desc: "List available HARMAN AIR SDK releases, inspect release notes directly in your terminal, and download and extract SDK versions with apm airsdk install.",
-    href: "/docs/airsdk",
-    cta: "AIR SDK commands →",
+    title: "Pinned Versions & Safe Updates",
+    desc: "Every published release is immutable and verified with SHA-256 checksums. Pin exact versions in project.apm, inspect changes with apm outdated, and upgrade strictly on your schedule with apm update.",
+    href: "/docs/versioning",
+    cta: "Versioning & updates →",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" x2="12" y1="15" y2="3" />
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       </svg>
     ),
   },
   {
-    title: "Open & Private Package Publishing",
-    desc: "Bundle libraries into .airpackage archives with apm build, host releases on GitHub, support private licensed ANEs via GitHub tokens, and publish directly to the repository.",
+    title: "Clean Git & Open Publishing",
+    desc: "Keep binary .ane and .swc files out of Git for fast clones and reproducible CI builds. Licensed under MIT—bundle .airpackage releases with apm build and use open-source, commercial, or private repositories side by side.",
     href: "/docs/creating-packages",
     cta: "Publish a package →",
     icon: (
@@ -108,6 +107,57 @@ const features = [
         <path d="m9 12 2 2 4-4" />
       </svg>
     ),
+  },
+];
+
+const architecturePillars = [
+  {
+    badge: "0 Bytes in Your App",
+    title: "Zero Runtime Footprint",
+    desc: "APM runs strictly on developer machines and CI runners—never on users' devices. Nothing from APM is packaged into your binary, adds startup latency, or runs background activity. Installing a single-file ANE with apm produces the exact same runtime output as copying it manually.",
+  },
+  {
+    badge: "Android, iOS, Desktop & SWC",
+    title: "Works With Gradle & Beyond",
+    desc: "Android Gradle resolves Maven artifacts on one platform, and APM works right alongside it as extensions adopt modern Gradle dependencies without breaking existing apps. Across Android, iOS, macOS, Windows, and ActionScript SWCs, APM handles version pinning, install-time conflict checks, clean Git repos, and automated app.xml generation.",
+  },
+  {
+    badge: "Coexistence at Scale",
+    title: "Safe Multi-Extension Foundations",
+    desc: "Production apps combine push notifications, billing, sign-in, deep links, media, and analytics in one binary. Modular architectures and shared Core foundations let extensions safely share single-instance OS hooks (like iOS UIApplicationDelegate and Android Activity lifecycles), centralized native logging, and common native utilities without colliding.",
+  },
+];
+
+const faqItems = [
+  {
+    question: "Does APM add any size, startup time, or background activity to my app?",
+    answer:
+      "No. APM runs strictly during development and CI builds. Zero bytes from APM are bundled into your compiled app or executed on a user's device. Installing a package with apm install produces the exact same runtime footprint as copying the file manually.",
+  },
+  {
+    question: "If modern AIR uses Gradle on Android, why use APM?",
+    answer:
+      "Gradle helps resolve Android Maven dependencies during packaging, and APM works alongside it—including as extensions transition Android libraries to internal Gradle dependencies while preserving backwards compatibility. Beyond Android Gradle, APM handles discovering and pinning ANE and ActionScript SWC versions, managing iOS/macOS/Windows packages where Gradle does not apply, keeping binary files out of Git, catching cross-extension version conflicts before runtime, and generating your app.xml descriptor automatically.",
+  },
+  {
+    question: "Why do some extension suites use a shared Core package or modular dependency packages?",
+    answer:
+      "Two reasons: coordination and safety. Mobile OSes expose single entry points such as iOS's UIApplicationDelegate and Android's main Activity—a shared Core provides a unified delegation bus so push notifications, sign-in, and deep links coexist without colliding, plus centralized logging and shared native utilities. Modular versioned dependencies prevent duplicate-class or duplicate-symbol linker errors and catch incompatible SDK versions at install time rather than risking silent runtime crashes.",
+  },
+  {
+    question: "Does APM support standalone, zero-dependency ANEs and pure ActionScript libraries?",
+    answer:
+      "Yes. Package authors can publish self-contained single-file ANEs, pure .swc libraries, or ActionScript source packages with zero extra dependencies. Running apm install fetches only what the package declares—nothing more.",
+  },
+  {
+    question: "Will APM force unexpected updates or break working builds?",
+    answer:
+      "Never. Every version published to the repository is immutable, and project.apm pins the exact versions your project uses. Nothing changes until you explicitly inspect available updates with apm outdated and choose to run apm update.",
+  },
+  {
+    question: "Is APM open source and vendor-neutral?",
+    answer:
+      "Yes. airsdk/apm is open source under the MIT License. Any developer or organization can publish free open-source or commercial AIR packages to the public repository, or point APM_REPOSITORY at private internal repositories.",
   },
 ];
 
@@ -214,9 +264,9 @@ export default function HomePage({ highlights }: HomePageProps) {
             </span>
           </div>
           <div className={styles.statItem}>
-            <span className={styles.statValue}>Cross-Platform CLI</span>
+            <span className={styles.statValue}>0 B Overhead</span>
             <span className={styles.statLabel}>
-              Runs on macOS, Windows &amp; Linux via AIR SDK
+              Build-time CLI only · MIT open source
             </span>
           </div>
         </div>
@@ -339,12 +389,55 @@ export default function HomePage({ highlights }: HomePageProps) {
               </pre>
             </div>
           </div>
+
+          <p className={styles.compareNote}>
+            Keep binary <code>.ane</code> and <code>.swc</code> files out of
+            Git—commit your concise <code>project.apm</code> and reproduce
+            identical builds across teammates and CI runners with{" "}
+            <code>apm install &amp;&amp; apm generate app-descriptor</code>.
+          </p>
+        </div>
+      </section>
+
+      {/* Architecture & Reliability Section */}
+      <section className={styles.section} aria-labelledby="architecture-heading">
+        <div className="pageContainer">
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionKicker}>
+              Architecture &amp; Reliability
+            </span>
+            <h2 id="architecture-heading" className={styles.sectionTitle}>
+              Designed for real multi-extension apps
+            </h2>
+            <p className={styles.sectionLead}>
+              Whether you ship a single zero-dependency extension or a full
+              production app combining push notifications, billing, sign-in, and
+              platform UI, <code>apm</code> keeps builds predictable from
+              development through App Store and Google Play release.
+            </p>
+          </div>
+
+          <div className={styles.archGrid}>
+            {architecturePillars.map((pillar) => (
+              <div key={pillar.title} className={styles.archCard}>
+                <span className={styles.archBadge}>{pillar.badge}</span>
+                <h3 className={styles.archTitle}>{pillar.title}</h3>
+                <p className={styles.archDesc}>{pillar.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.archFooter}>
+            <Link href="/docs/concept" className={styles.featureLink}>
+              Read the Concept &amp; Architecture guide →
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Popular Packages Spotlight (Live from DB when available) */}
       {highlights.popularPackages.length > 0 && (
-        <section className={styles.section}>
+        <section className={`${styles.section} ${styles.sectionSubtle}`}>
           <div className="pageContainer">
             <div className={styles.spotlightHeader}>
               <div>
@@ -460,6 +553,38 @@ export default function HomePage({ highlights }: HomePageProps) {
           </div>
         </section>
       )}
+
+      {/* Frequently Asked Questions */}
+      <section className={styles.section} aria-labelledby="faq-heading">
+        <div className="pageContainer">
+          <div className={styles.faqHeader}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionKicker}>FAQ</span>
+              <h2 id="faq-heading" className={styles.sectionTitle}>
+                Common questions about APM
+              </h2>
+              <p className={styles.sectionLead}>
+                How <code>apm</code> works with runtime footprints, Android
+                Gradle, modular extension suites, and reproducible builds.
+              </p>
+            </div>
+            <Link href="/docs/faq" className={styles.viewAllLink}>
+              Full FAQ &amp; CI guide →
+            </Link>
+          </div>
+
+          <div className={styles.faqList}>
+            {faqItems.map((item) => (
+              <details key={item.question} className={styles.faqItem}>
+                <summary className={styles.faqSummary}>{item.question}</summary>
+                <div className={styles.faqAnswer}>
+                  <p>{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Final CTA Section */}
       <section className={styles.ctaSection}>

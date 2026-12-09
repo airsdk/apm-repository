@@ -31,14 +31,14 @@ const workflows: WorkflowTab[] = [
     label: "2. Install",
     command: "apm install com.distriqt.IDFA",
     caption:
-      "Resolve transitive ANE, SWC, and source dependencies automatically and deploy them cleanly into ane/, libs/, and assets/.",
+      "Works for standalone single-file ANEs, pure SWCs, and modular suites alike—catching version conflicts at install time with zero runtime footprint.",
     output: [
       { text: "Resolving dependency tree for com.distriqt.IDFA@5.0.31…", tone: "muted" },
       { text: "├── androidx.core@1.13.1", tone: "code" },
       { text: "├── com.distriqt.Core@7.4.0", tone: "code" },
       { text: "└── com.distriqt.playservices.AdsIdentifier@18.1.0", tone: "code" },
-      { text: "✓ Downloaded & verified SHA-256 checksums", tone: "success" },
-      { text: "✓ Deployed 4 ANEs to ./ane/ and updated project.apm", tone: "accent" },
+      { text: "✓ Verified compatible versions & SHA-256 checksums", tone: "success" },
+      { text: "✓ Deployed 4 ANEs to ./ane/ and pinned project.apm", tone: "accent" },
     ],
   },
   {
@@ -68,6 +68,20 @@ const workflows: WorkflowTab[] = [
       { text: "  apsEnvironment  = production", tone: "code" },
       { text: "  platforms       = [android, ios]", tone: "code" },
       { text: "✓ App descriptor generated: src/Galaxy-prod-app.xml", tone: "accent" },
+    ],
+  },
+  {
+    id: "updates",
+    label: "5. Safe Updates",
+    command: "apm outdated",
+    caption:
+      "Every published version is immutable and pinned in project.apm. Inspect available updates anytime and upgrade strictly on your schedule with apm update.",
+    output: [
+      { text: "Checking pinned dependencies against repository.airsdk.dev…", tone: "muted" },
+      { text: "  starling                2.7.0  →  2.7.1  (patch)", tone: "code" },
+      { text: "  com.distriqt.IDFA       5.0.31 →  5.1.0  (minor)", tone: "code" },
+      { text: "  com.distriqt.Core       7.4.0  ✓  up to date", tone: "success" },
+      { text: "Run `apm update` when you are ready to apply updates.", tone: "accent" },
     ],
   },
 ];

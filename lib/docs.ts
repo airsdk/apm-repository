@@ -41,9 +41,17 @@ export const DOCS_PAGES: DocPageMeta[] = [
   {
     slug: "concept",
     file: "Concept.md",
-    title: "Concept & Motivation",
+    title: "Concept & Architecture",
     description:
-      "Why AIR needs standardized package management and manifest merging.",
+      "Why APM has zero runtime footprint, how it works alongside Android Gradle, and how it keeps multi-extension AIR apps reliable and reproducible.",
+    section: "Getting Started",
+  },
+  {
+    slug: "faq",
+    file: "FAQ.md",
+    title: "FAQ",
+    description:
+      "Answers to common questions about runtime footprint, Android Gradle compatibility, shared Core and modular dependencies, CI/CD, and publishing.",
     section: "Getting Started",
   },
   {
@@ -161,6 +169,7 @@ export const DOCS_PAGES: DocPageMeta[] = [
 const WIKI_PAGE_TO_ROUTE: Record<string, string> = {
   home: "/docs",
   concept: "/docs/concept",
+  faq: "/docs/faq",
   installation: "/docs/installation",
   "quick start": "/docs/quick-start",
   "quick-start": "/docs/quick-start",
