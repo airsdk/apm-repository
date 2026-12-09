@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import prisma from "../../../../lib/prisma";
+import { ApiError } from "lib/errors";
 import type { Platform, Publisher } from "../../../../generated/prisma/client";
 import { createNewPackage, getDependencies, getPublisher, updateExistingPackage } from "lib/utils/packageUpdates";
 
@@ -176,12 +177,15 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   let dependencies;
   try {
     dependencies = await getDependencies(packageReq, includePrerelease);
-  } catch (e: any) {
-    return res.status(400).json({
-      packageId: String(packageId),
-      success: false,
-      message: e?.message || "Invalid package dependencies",
-    });
+  } catch (e: unknown) {
+    if (e instanceof ApiError) {
+      return res.status(e.statusCode).json({
+        packageId: String(packageId),
+        success: false,
+        message: e.message,
+      });
+    }
+    throw e;
   }
 
   if (publisher!.packages.length > 0) {

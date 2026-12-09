@@ -1,6 +1,7 @@
 
 
 import prisma from "../../lib/prisma";
+import { InvalidPackageDependencyError } from "../errors";
 import type { Package, PackageVersion, Platform } from "../../generated/prisma/client";
 import { Prisma } from "../../generated/prisma/client";
 
@@ -92,7 +93,7 @@ const getDependencies = async (packageReq: any, includePrerelease: boolean): Pro
             },
           });
           if (p?.type === "template") {
-            throw new Error(`Package cannot depend on template package '${d.id}'`);
+            throw new InvalidPackageDependencyError(`Package cannot depend on template package '${d.id}'`);
           }
           return {
             where: {
