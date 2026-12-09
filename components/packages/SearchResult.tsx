@@ -1,39 +1,89 @@
-
 import Link from "next/link";
-import Date from "../common/Date"
+import DateDisplay from "components/common/Date";
+import PackageIcon from "./PackageIcon";
+import { getTagName, type Package } from "types/model";
 import styles from "./SearchResult.module.css";
-import PackageIcon from './PackageIcon'
-import { Package } from 'types/model'
-
 
 export default function SearchResult({ packageData }: { packageData: Package }) {
+  const latest = packageData.versions?.[0];
+  const tags = (packageData.tags ?? []).map(getTagName).filter(Boolean).slice(0, 5);
+  const isTemplate = packageData.type === "template";
 
   return (
-    <div className={styles.resultContainer}>
-      <div className={styles.title}>
-        <h1>
-          <a href={`/packages/${packageData.identifier}`}>
-            <div>
-                <PackageIcon type={packageData.type} />
-                <span className={styles.titleName}>{packageData.name}</span>
-                <small>[{packageData.identifier}]</small>
+    <article className={styles.card}>
+      <div className={styles.topRow}>
+        <div className={styles.identity}>
+          <PackageIcon type={packageData.type} size="md" />
+          <div className={styles.titles}>
+            <div className={styles.nameRow}>
+              <h2 className={styles.name}>
+                <Link
+                  href={`/packages/${packageData.identifier}`}
+                  className={styles.nameLink}
+                >
+                  {packageData.name}
+                </Link>
+              </h2>
+              <span className="typeBadge" data-type={packageData.type}>
+                {packageData.type}
+              </span>
             </div>
-          </a>
-        </h1>
-      </div>
-      <div className={styles.content}>
-        <small>type: {packageData.type}</small>
-        <p>{packageData.description}</p>
-        <div className={styles.metadata}>
-            <span className={styles.version}>v{packageData.versions[0].version}</span> • Published: <Date dateString={packageData.versions[0].publishedAt} />
+            <Link
+              href={`/packages/${packageData.identifier}`}
+              className={styles.identifier}
+            >
+              {packageData.identifier}
+            </Link>
+          </div>
         </div>
 
-        <div className={styles.link}>
-          <a target="_blank" href={packageData.url}>
-            more information <i className='fa fa-external-link'></i>
-          </a>
-        </div>
+        <code className={styles.cmdPreview}>
+          {isTemplate ? "apm init create" : "apm install"}{" "}
+          {packageData.identifier}
+        </code>
       </div>
-    </div>
+
+      {packageData.description && (
+        <p className={styles.description}>{packageData.description}</p>
+      )}
+
+      <div className={styles.bottomRow}>
+        <div className={styles.meta}>
+          {latest && (
+            <>
+              <span className={styles.version}>v{latest.version}</span>
+              <span className={styles.dot} aria-hidden="true">
+                ·
+              </span>
+              <span>
+                Published <DateDisplay dateString={latest.publishedAt} />
+              </span>
+            </>
+          )}
+          {packageData.publisher?.name && (
+            <>
+              <span className={styles.dot} aria-hidden="true">
+                ·
+              </span>
+              <span>by {packageData.publisher.name}</span>
+            </>
+          )}
+        </div>
+
+        {tags.length > 0 && (
+          <div className={styles.tags}>
+            {tags.map((tag) => (
+              <Link
+                key={tag}
+                href={`/tags/${encodeURIComponent(tag)}`}
+                className={styles.tag}
+              >
+                #{tag}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,39 +1,30 @@
-import { Package } from "types/model";
-
+import type { Package } from "types/model";
+import MarkdownRenderer from "components/common/MarkdownRenderer";
 import styles from "./PackageContentReadme.module.css";
-
-import unified from "unified";
-import remarkParse from "remark-parse";
-import remarkReact from "remark-react";
-import { createElement, useState, ReactElement } from "react";
-
-function NoReadme() {
-  return (
-    <div>
-      This package does not have a README. Add a README to your package so that
-      users know how to get started.
-    </div>
-  );
-}
 
 export default function PackageContentReadme({
   packageData,
 }: {
   packageData: Package | undefined;
 }) {
+  const readme = packageData?.readme?.trim();
 
-  if (packageData === undefined || packageData?.readme.length === 0) {
+  if (!readme) {
     return (
-      <div className={styles.container}>
-        <NoReadme />
+      <div className={styles.empty}>
+        <p className={styles.emptyTitle}>No README provided</p>
+        <p className={styles.emptyDesc}>
+          This package does not include a <code>README.md</code> yet. Check the
+          package homepage or documentation link in the sidebar for usage
+          instructions.
+        </p>
       </div>
     );
   }
 
-  const content = unified()
-    .use(remarkParse)
-    .use(remarkReact, { createElement })
-    .processSync(packageData?.readme).result as ReactElement;
-
-  return <div className={styles.readme}>{content}</div>;
+  return (
+    <div className={styles.readme}>
+      <MarkdownRenderer content={readme} />
+    </div>
+  );
 }

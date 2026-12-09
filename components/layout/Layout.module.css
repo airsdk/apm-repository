@@ -1,35 +1,118 @@
-.container {
-  position: relative;
+.wrapper {
+  min-height: 100dvh;
   display: flex;
-  height: 100vh;
   flex-direction: column;
+}
+
+.main {
+  flex: 1;
 }
 
 .footer {
   margin-top: auto;
-  width: 100%;
-  height: 100px;
-  min-height: 100px;
-  border-top: 1px solid #eaeaea;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  padding: 3.5rem 0 2rem;
+  color: var(--text-secondary);
 }
 
-.footerLogo {
-  margin: 10px;
-  display: flex;
-  align-items: center;
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.footerLink {
-  margin: 10px;
-  display: flex;
+.footerBrand {
+  display: inline-flex;
   align-items: center;
-  font-size: smaller;
+  gap: 0.6rem;
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  margin-bottom: 0.85rem;
 }
 
-.logo {
-  height: 32px;
-  margin: 0 0.5rem;
+.footerBrand strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.05rem;
+}
+
+.footerTagline {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0;
+}
+
+.footerHeading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem;
+}
+
+.footerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.footerLinks a {
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.footerLinks a:hover {
+  color: var(--accent-text);
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.bottomLink {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bottomLink:hover {
+  color: var(--accent-text);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.bottomLinks a:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }

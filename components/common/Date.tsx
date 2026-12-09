@@ -1,7 +1,14 @@
-import { parseISO, format } from "date-fns";
+import { parseISO, format, isValid } from "date-fns";
 
-export default function Date({ dateString }: { dateString?: string | undefined }) {
-  if (dateString === undefined) return <span>unknown</span>;
+export default function DateDisplay({
+  dateString,
+  formatPattern = "d MMM yyyy",
+}: {
+  dateString?: string | null;
+  formatPattern?: string;
+}) {
+  if (!dateString) return <span>Unknown</span>;
   const date = parseISO(dateString);
-  return <time dateTime={dateString}>{format(date, "d LLLL yyyy")}</time>;
+  if (!isValid(date)) return <span>{dateString}</span>;
+  return <time dateTime={dateString}>{format(date, formatPattern)}</time>;
 }

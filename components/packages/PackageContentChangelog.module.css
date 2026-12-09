@@ -1,5 +1,31 @@
-
 .changelog {
-    font-size: smaller;
+  min-width: 0;
 }
 
+.empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+}
+
+.emptyTitle {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.4rem;
+}
+
+.emptyDesc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 auto;
+  max-width: 440px;
+}
+
+.emptyDesc code {
+  font-size: 0.85em;
+  background: var(--bg-muted);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}

@@ -1,29 +1,327 @@
-
-.container {
-  min-width: 300px;
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
 }
 
-
-.infoItem {
-  font-size: small;
-  border-bottom: #ed1c23 1px dashed;
-  position: relative;
+/* Install Command Card */
+.installCard {
+  padding: 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-text);
+  box-shadow: var(--shadow-md);
+  color-scheme: dark;
 }
 
-
-.copyButton {
-  width: 0.9em;
-  height: 0.9em;
-  right: 11px;
-  position: absolute;
+.installHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
 }
 
-.icon {
-  width: 0.9em;
-  height: 0.9em;
+.installLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--code-muted);
 }
 
+.pinnedBadge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: rgba(237, 28, 35, 0.2);
+  color: #ff8589;
+  font-weight: 600;
+}
 
-.tag a:hover { 
-  color: #999;
+.cmdBox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.prompt {
+  color: #ff6469;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cmdText {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  color: #f8fafc;
+  scrollbar-width: none;
+}
+
+.cmdText::-webkit-scrollbar {
+  display: none;
+}
+
+.installHint {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  color: var(--code-muted);
+}
+
+.installHint a {
+  color: #ff7b80;
+  font-weight: 600;
+}
+
+.installHint a:hover {
+  text-decoration: underline;
+}
+
+.purchaseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.purchaseBtn:hover {
+  background: var(--accent-hover);
+}
+
+/* Standard Sidebar Cards */
+.card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 0.85rem;
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.resourceLink {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.resourceLink:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.resourceText {
+  flex: 1;
+}
+
+.extIcon {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Metadata Definition List */
+.metaList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.metaRow:last-child,
+.metaBlock:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.metaRow dt,
+.metaBlock dt {
+  color: var(--text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.metaRow dd,
+.metaBlock dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+.metaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.metaBlock dd {
+  text-align: left;
+}
+
+.monoVal {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+}
+
+.metaLink {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.metaLink:hover {
+  text-decoration: underline;
+}
+
+.licenseCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.visPublic,
+.visPrivate {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-full);
+}
+
+.visPublic {
+  background: var(--badge-src-bg);
+  color: var(--badge-src-text);
+}
+
+.visPrivate {
+  background: var(--badge-warn-bg);
+  color: var(--badge-warn-text);
+}
+
+.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.platformChip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.checksumRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checksum {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* Tags */
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tagPill:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    position: static;
+  }
 }

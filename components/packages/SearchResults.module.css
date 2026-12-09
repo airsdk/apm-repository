@@ -1,16 +1,133 @@
-
-.resultsContainer {
-
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.resultsSummary {
-
+.summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
-.resultsList {
-
+.summary strong {
+  color: var(--text-primary);
 }
 
-.packageContainer {
-    padding: 0 1em;
+.summary code {
+  font-size: 0.85em;
+  background: var(--bg-muted);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Skeleton Loader */
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skeletonCard {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeletonTitle,
+.skeletonLine,
+.skeletonLineShort {
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  width: 38%;
+  height: 22px;
+}
+
+.skeletonLine {
+  width: 82%;
+  height: 14px;
+}
+
+.skeletonLineShort {
+  width: 50%;
+  height: 14px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Empty State */
+.empty {
+  padding: 3.25rem 1.75rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.emptyTitle {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.emptyDesc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 440px;
+  margin: 0 auto 1.5rem;
+}
+
+.emptyActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.emptyBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.emptyBtn:hover {
+  background: var(--accent-hover);
+}
+
+.emptyLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.emptyLink:hover {
+  text-decoration: underline;
 }

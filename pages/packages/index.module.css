@@ -1,6 +1,63 @@
 .banner {
-  width: 100%;
-  padding: 0 5rem;
-  color: #fff;
-  background-color: #161925;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 0 1.75rem;
+}
+
+.bannerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 660px;
+}
+
+.searchWrap {
+  max-width: 720px;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.filterPill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.filterPill[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.resultsSection {
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
 }

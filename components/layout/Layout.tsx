@@ -1,58 +1,185 @@
 import Head from "next/head";
+import Link from "next/link";
+import NavBar from "./NavBar";
 import styles from "./Layout.module.css";
 
-export const siteTitle = "AIR Package Repository";
-export const siteDescription = "AIR Package Repository";
+export const siteTitle = "APM — AIR Package Manager & Repository";
+export const siteDescription =
+  "Discover, install, and publish AIR Native Extensions (ANEs), SWC libraries, source packages, and project templates with apm, the AIR Package Manager.";
+
+interface LayoutProps {
+  children: React.ReactNode;
+  title?: string;
+  description?: string;
+  showNavSearch?: boolean;
+  home?: boolean;
+}
 
 export default function Layout({
   children,
+  title,
+  description = siteDescription,
+  showNavSearch,
   home,
-}: {
-  children: React.ReactNode;
-  home?: boolean;
-}) {
-  return (
-    <div className={styles.container}>
-      <Head>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="description" content={siteDescription} />
-        <meta property="og:image" content={``} />
-        <meta name="og:title" content={siteTitle} />
-        <meta name="twitter:card" content="summary_large_image" />
+}: LayoutProps) {
+  const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+  const shouldShowSearch = showNavSearch ?? !home;
 
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Roboto+Mono&family=Noto+Sans+JP&family=Open+Sans:ital,wght@0,300;1,300;1,400&family=Roboto&family=Lato&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-          rel="stylesheet"
-        />
+  return (
+    <div className={styles.wrapper}>
+      <Head>
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
-      <header className={styles.header}></header>
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
 
-      <main>{children}</main>
+      <NavBar showSearch={shouldShowSearch} />
+
+      <main id="main-content" className={styles.main}>
+        {children}
+      </main>
 
       <footer className={styles.footer}>
-        <a href="/policy" className={styles.footerLink}>
-          Policy
-        </a>{" "}
-        |
-        <a
-          href="https://airsdk.dev"
-          className={styles.footerLogo}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className={styles.logo}>
-            <img src="/images/logo.svg" alt="AIR SDK" width={32} height={32} />
-          </span>{" "}
-          AIR SDK
-        </a>
+        <div className="pageContainer">
+          <div className={styles.footerGrid}>
+            <div className={styles.footerBrandCol}>
+              <Link href="/" className={styles.footerBrand}>
+                <img
+                  src="/images/logo.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                />
+                <span>
+                  <strong>apm</strong> · AIR Package Repository
+                </span>
+              </Link>
+              <p className={styles.footerTagline}>
+                Modern dependency management, project templating, and automated
+                application descriptor generation for cross-platform AIR
+                applications.
+              </p>
+            </div>
+
+            <div className={styles.footerCol}>
+              <h2 className={styles.footerHeading}>Documentation</h2>
+              <ul className={styles.footerLinks}>
+                <li>
+                  <Link href="/docs/installation">Installation</Link>
+                </li>
+                <li>
+                  <Link href="/docs/quick-start">Quick Start</Link>
+                </li>
+                <li>
+                  <Link href="/docs/templates">Project Templates</Link>
+                </li>
+                <li>
+                  <Link href="/docs/generate">App Descriptor Generation</Link>
+                </li>
+                <li>
+                  <Link href="/docs/creating-packages">Creating Packages</Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className={styles.footerCol}>
+              <h2 className={styles.footerHeading}>Repository</h2>
+              <ul className={styles.footerLinks}>
+                <li>
+                  <Link href="/packages">Browse All Packages</Link>
+                </li>
+                <li>
+                  <Link href="/packages?type=ane">Native Extensions (ANE)</Link>
+                </li>
+                <li>
+                  <Link href="/packages?type=swc">SWC Libraries</Link>
+                </li>
+                <li>
+                  <Link href="/packages?type=template">Starter Templates</Link>
+                </li>
+                <li>
+                  <Link href="/policy">Repository Policy</Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className={styles.footerCol}>
+              <h2 className={styles.footerHeading}>Community</h2>
+              <ul className={styles.footerLinks}>
+                <li>
+                  <a
+                    href="https://airsdk.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AIR SDK Developer Portal ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/airsdk/apm/releases"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download APM CLI ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/airsdk/apm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    APM on GitHub ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/airsdk/apm-repository"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Repository Source ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className={styles.footerBottom}>
+            <span>
+              Built for the{" "}
+              <a
+                href="https://airsdk.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.bottomLink}
+              >
+                AIR SDK
+              </a>{" "}
+              developer community.
+            </span>
+            <div className={styles.bottomLinks}>
+              <Link href="/policy">Policy</Link>
+              <Link href="/docs/package-repository">API &amp; Self-Hosting</Link>
+              <a
+                href="https://github.com/airsdk/apm/discussions"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Discussions
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
-  return <div>{children}</div>;
 }

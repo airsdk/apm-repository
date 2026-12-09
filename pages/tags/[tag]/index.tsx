@@ -1,39 +1,47 @@
-import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
-
-import Layout, { siteTitle } from "components/layout/Layout";
-import NavBar from "components/layout/NavBar";
-import SearchBar from "components/search/SearchBar";
+import Layout from "components/layout/Layout";
 import SearchResults from "components/packages/SearchResults";
-
+import { useSearchPackages } from "lib/queries";
 import styles from "./index.module.css";
 
-import {findMany } from 'lib/queries'
-
-const PackagesPage = () => {
+export default function TagPackagesPage() {
   const router = useRouter();
-  const { tag } = router.query;
+  const tag = typeof router.query.tag === "string" ? router.query.tag : "";
 
-  const { packages, isLoading, isError } = findMany( undefined, String(tag) );
+  const { packages, isLoading, isError } = useSearchPackages({
+    tag: tag || undefined,
+    ready: router.isReady && Boolean(tag),
+  });
 
   return (
-    <Layout home>
-      <Head>
-        <title>{siteTitle}</title>
-      </Head>
-
-      <NavBar></NavBar>
-
+    <Layout
+      title={tag ? `#${tag} Packages` : "Packages by Tag"}
+      description={`Browse AIR packages tagged with #${tag} on repository.airsdk.dev.`}
+    >
       <section className={styles.banner}>
-        <SearchBar></SearchBar>
+        <div className="pageContainer">
+          <div className={styles.breadcrumb}>
+            <Link href="/packages">← All Packages</Link>
+          </div>
+          <h1 className={styles.title}>
+            Packages tagged <span className={styles.tagBadge}>#{tag || "…"}</span>
+          </h1>
+          <p className={styles.subtitle}>
+            Explore ANEs, SWCs, source libraries, and templates matching this
+            tag.
+          </p>
+        </div>
       </section>
 
-      <section className="contentContainer">
-        <SearchResults query={String(tag)} packages={packages} isLoading={isLoading} isError={isError} />
+      <section className={`pageContainer ${styles.resultsSection}`}>
+        <SearchResults
+          tag={tag || undefined}
+          packages={packages}
+          isLoading={isLoading}
+          isError={isError}
+        />
       </section>
-      
     </Layout>
   );
-};
-
-export default PackagesPage;
+}

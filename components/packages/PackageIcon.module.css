@@ -1,6 +1,57 @@
+.frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
 
-.icon {
-    width: 24px;
-    height: 24px;
-    vertical-align: middle;
+.frame[data-type="ane"] {
+  background: var(--badge-ane-bg);
+  border-color: transparent;
+}
+
+.frame[data-type="swc"] {
+  background: var(--badge-swc-bg);
+  border-color: transparent;
+}
+
+.frame[data-type="src"] {
+  background: var(--badge-src-bg);
+  color: var(--badge-src-text);
+  border-color: transparent;
+}
+
+.frame[data-type="template"] {
+  background: var(--badge-template-bg);
+  border-color: transparent;
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+}
+
+.lg {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+}
+
+.img,
+.svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }

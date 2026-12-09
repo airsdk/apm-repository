@@ -1,0 +1,68 @@
+.markdown {
+  min-width: 0;
+}
+
+.anchorHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.anchorLink {
+  opacity: 0;
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  font-size: 0.85em;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.anchorHeading:hover .anchorLink,
+.anchorLink:focus-visible {
+  opacity: 1;
+  color: var(--accent-text) !important;
+}
+
+.codeBlock {
+  margin: 1.25rem 0;
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem 0.4rem 1rem;
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--code-border);
+}
+
+.codeLang {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--code-muted);
+}
+
+.codePre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--code-text);
+}
+
+.codePre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
