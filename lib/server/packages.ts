@@ -365,61 +365,142 @@ export async function searchPackagesPaginated(options: {
       ...(orConditions.length > 0 ? { OR: orConditions } : {}),
     };
 
-    const total = await prisma.package.count({ where });
-    const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    const safePage = Math.min(Math.max(1, page), totalPages);
-    const skip = (safePage - 1) * pageSize;
+    const cardSelect = {
+      index: true,
+      name: true,
+      description: true,
+      identifier: true,
+      url: true,
+      docUrl: true,
+      type: true,
+      published: true,
+      publishedAt: true,
+      purchaseUrl: true,
+      publisher: { select: { name: true, url: true } },
+      analytics: {
+        select: { downloads: true, installs: true, uninstalls: true },
+      },
+      tags: { select: { name: true } },
+      versions: {
+        where: {
+          published: true,
+          status: { notIn: ["prerelease", "discontinued"] },
+        },
+        orderBy: { publishedAt: "desc" as const },
+        take: 1,
+        select: {
+          version: true,
+          published: true,
+          status: true,
+          publishedAt: true,
+          sourceUrl: true,
+          checksum: true,
+        },
+      },
+    };
 
-    const orderBy =
-      sort === "name"
-        ? [{ name: "asc" as const }]
-        : sort === "updated"
-          ? [{ publishedAt: "desc" as const }, { name: "asc" as const }]
+    let total: number;
+    let totalPages: number;
+    let safePage: number;
+    let rows: Array<{
+      index: number;
+      name: string;
+      description: string;
+      identifier: string;
+      url: string;
+      docUrl: string;
+      type: string;
+      published: boolean;
+      publishedAt: Date;
+      purchaseUrl: string;
+      publisher: { name: string; url: string };
+      analytics: { downloads: number; installs: number; uninstalls: number } | null;
+      tags: Array<{ name: string }>;
+      versions: Array<{
+        version: string;
+        published: boolean;
+        status: string;
+        publishedAt: Date;
+        sourceUrl: string;
+        checksum: string;
+      }>;
+    }>;
+
+    if (sort === "updated") {
+      // Package.publishedAt reflects initial package creation, not the latest version release.
+      // Sort globally by each package's latest published stable version date before paginating.
+      const candidates = await prisma.package.findMany({
+        where,
+        select: {
+          index: true,
+          name: true,
+          publishedAt: true,
+          versions: {
+            where: {
+              published: true,
+              status: { notIn: ["prerelease", "discontinued"] },
+            },
+            orderBy: { publishedAt: "desc" },
+            take: 1,
+            select: { publishedAt: true },
+          },
+        },
+      });
+
+      candidates.sort((a, b) => {
+        const aVer = a.versions[0]?.publishedAt.getTime() ?? -1;
+        const bVer = b.versions[0]?.publishedAt.getTime() ?? -1;
+        if (bVer !== aVer) return bVer - aVer;
+        const bPkg = b.publishedAt.getTime();
+        const aPkg = a.publishedAt.getTime();
+        if (bPkg !== aPkg) return bPkg - aPkg;
+        return a.name.localeCompare(b.name);
+      });
+
+      total = candidates.length;
+      totalPages = Math.max(1, Math.ceil(total / pageSize));
+      safePage = Math.min(Math.max(1, page), totalPages);
+      const skip = (safePage - 1) * pageSize;
+      const pageIndexes = candidates
+        .slice(skip, skip + pageSize)
+        .map((c) => c.index);
+
+      if (pageIndexes.length === 0) {
+        rows = [];
+      } else {
+        const fetched = await prisma.package.findMany({
+          where: { index: { in: pageIndexes } },
+          select: cardSelect,
+        });
+        const byIndex = new Map(fetched.map((row) => [row.index, row]));
+        rows = pageIndexes
+          .map((id) => byIndex.get(id))
+          .filter((row): row is NonNullable<typeof row> => row !== undefined);
+      }
+    } else {
+      total = await prisma.package.count({ where });
+      totalPages = Math.max(1, Math.ceil(total / pageSize));
+      safePage = Math.min(Math.max(1, page), totalPages);
+      const skip = (safePage - 1) * pageSize;
+
+      const orderBy =
+        sort === "name"
+          ? [{ name: "asc" as const }]
           : [
               { analytics: { downloads: "desc" as const } },
               { publishedAt: "desc" as const },
             ];
 
-    const rows = await prisma.package.findMany({
-      where,
-      select: {
-        name: true,
-        description: true,
-        identifier: true,
-        url: true,
-        docUrl: true,
-        type: true,
-        published: true,
-        publishedAt: true,
-        purchaseUrl: true,
-        publisher: { select: { name: true, url: true } },
-        analytics: {
-          select: { downloads: true, installs: true, uninstalls: true },
-        },
-        tags: { select: { name: true } },
-        versions: {
-          where: {
-            published: true,
-            status: { notIn: ["prerelease", "discontinued"] },
-          },
-          orderBy: { publishedAt: "desc" },
-          take: 1,
-          select: {
-            version: true,
-            published: true,
-            status: true,
-            publishedAt: true,
-            sourceUrl: true,
-            checksum: true,
-          },
-        },
-      },
-      orderBy,
-      skip,
-      take: pageSize,
-    });
+      rows = await prisma.package.findMany({
+        where,
+        select: cardSelect,
+        orderBy,
+        skip,
+        take: pageSize,
+      });
+    }
 
-    const packages: Package[] = rows.map((row) => ({
+    const packages: Package[] = rows.map(({ index: _index, ...row }) => ({
       ...row,
       readme: null,
       publishedAt: row.publishedAt.toISOString(),
