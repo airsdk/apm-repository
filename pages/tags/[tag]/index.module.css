@@ -1,6 +1,49 @@
 .banner {
-  width: 100%;
-  padding: 0 5rem;
-  color: #fff;
-  background-color: #161925;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  padding: 2.25rem 0 1.75rem;
+}
+
+.breadcrumb {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.breadcrumb a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  margin: 0 0 0.45rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tagBadge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85em;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.resultsSection {
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
 }

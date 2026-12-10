@@ -1,11 +1,28 @@
+import styles from "./PackageIcon.module.css";
 
-import styles from './PackageIcon.module.css'
+interface PackageIconProps {
+  type: string;
+  size?: "sm" | "md" | "lg";
+}
 
-export default function PackageIcon({type} : {type:string}) {
-    if (type == "ane") return <img className={styles.icon} src="/images/icon-ane.png" alt="ane" />
-    else if (type == "swc") return <img className={styles.icon} src="/images/icon-swc.png" alt="swc" />
-    else if (type == "template") return <img className={styles.icon} src="/images/icon-template.svg" alt="template" />
-    else return <img className={styles.icon} src="/images/icon-swc.png" alt={type} />
+const ICON_MAP: Record<string, string> = {
+  ane: "/images/icon-ane.svg",
+  swc: "/images/icon-swc.svg",
+  src: "/images/icon-src.svg",
+  template: "/images/icon-template.svg",
+};
 
-    // <i className="fa fa-archive" aria-hidden="true"></i> 
+export default function PackageIcon({ type, size = "md" }: PackageIconProps) {
+  const normalized = (type || "swc").toLowerCase();
+  const src = ICON_MAP[normalized] ?? ICON_MAP.swc;
+
+  return (
+    <span
+      className={`${styles.frame} ${styles[size]}`}
+      data-type={normalized}
+      aria-hidden="true"
+    >
+      <img className={styles.img} src={src} alt="" />
+    </span>
+  );
 }

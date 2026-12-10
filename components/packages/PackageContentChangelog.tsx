@@ -1,36 +1,29 @@
-import unified from "unified";
-import remarkParse from "remark-parse";
-import remarkReact from "remark-react";
-import { createElement, ReactElement } from "react";
-
-import { Package } from 'types/model'
-
-import styles from './PackageContentChangelog.module.css'
-
-
-function NoChangelog() {
-  return <div>...</div>
-}
-
+import type { Package } from "types/model";
+import MarkdownRenderer from "components/common/MarkdownRenderer";
+import styles from "./PackageContentChangelog.module.css";
 
 export default function PackageContentChangelog({
   packageData,
 }: {
   packageData: Package | undefined;
 }) {
-  if (packageData === undefined || packageData?.versions[0].changelog == null || packageData?.versions[0].changelog.length === 0) {
+  const changelog = packageData?.versions?.[0]?.changelog?.trim();
+
+  if (!changelog) {
     return (
-      <div className={styles.container}>
-        <NoChangelog />
+      <div className={styles.empty}>
+        <p className={styles.emptyTitle}>No changelog for this version</p>
+        <p className={styles.emptyDesc}>
+          The publisher has not included a <code>CHANGELOG.md</code> for this
+          release.
+        </p>
       </div>
     );
   }
 
-  const content = unified()
-    .use(remarkParse)
-    .use(remarkReact, { createElement })
-    .processSync(packageData?.versions[0].changelog).result as ReactElement;
-
-  return <div className={styles.changelog}>{content}</div>;
+  return (
+    <div className={styles.changelog}>
+      <MarkdownRenderer content={changelog} />
+    </div>
+  );
 }
-

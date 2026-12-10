@@ -1,10 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
-  <rect x="2" y="3" width="20" height="18" rx="3" fill="#2b2b2b"/>
-  <rect x="4" y="7" width="16" height="12" rx="1.5" fill="#ffffff"/>
-  <circle cx="5.25" cy="5" r="0.85" fill="#777777"/>
-  <circle cx="7.75" cy="5" r="0.85" fill="#777777"/>
-  <circle cx="10.25" cy="5" r="0.85" fill="#777777"/>
-  <rect x="5.5" y="8.5" width="4.5" height="9" rx="1" fill="#777777"/>
-  <rect x="11.5" y="8.5" width="7" height="4" rx="1" fill="#2b2b2b"/>
-  <rect x="11.5" y="13.75" width="7" height="3.75" rx="1" fill="#777777"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tplBody" x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="tplHero" x1="26" y1="24" x2="52" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Scaffold Window Frame -->
+  <rect x="5" y="9" width="54" height="46" rx="6" fill="url(#tplBody)"/>
+
+  <!-- Top Bar Window Dots -->
+  <circle cx="12.5" cy="15.5" r="2" fill="#ede9fe"/>
+  <circle cx="19" cy="15.5" r="2" fill="#ddd6fe" opacity="0.85"/>
+  <circle cx="25.5" cy="15.5" r="2" fill="#c4b5fd" opacity="0.75"/>
+
+  <!-- White Inner Canvas -->
+  <rect x="9.5" y="21.5" width="45" height="29" rx="3" fill="#ffffff"/>
+
+  <!-- Modular Template Layout Blocks -->
+  <rect x="12.5" y="24.5" width="11" height="23" rx="2" fill="#c4b5fd"/>
+  <rect x="26.5" y="24.5" width="25" height="11" rx="2" fill="url(#tplHero)"/>
+  <rect x="26.5" y="38" width="11.5" height="9.5" rx="2" fill="#ddd6fe"/>
+  <rect x="40" y="38" width="11.5" height="9.5" rx="2" fill="#c4b5fd"/>
 </svg>

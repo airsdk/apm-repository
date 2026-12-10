@@ -1,47 +1,65 @@
-import Head from "next/head";
-import { useRouter } from "next/router";
-
-import Layout, { siteTitle } from "components/layout/Layout";
-import NavBar from "components/layout/NavBar";
+import type { GetServerSideProps } from "next";
+import Layout from "components/layout/Layout";
 import PackageContent from "components/packages/PackageContent";
-import SearchBar from "components/search/SearchBar";
+import { getPackageWithSelectedVersion } from "lib/server/packages";
+import type { Package, PackageVersion } from "types/model";
 
-import styles from "../index.module.css";
+interface PackageVersionPageProps {
+  packageData: Package | null;
+  allVersions: PackageVersion[];
+  identifier: string;
+  version: string;
+}
 
-import { findVersion } from "../../../lib/queries";
-
-const PackagePage = () => {
-  const router = useRouter();
-  const { packageId, version } = router.query;
-
-  const { data, isLoading, isError } = findVersion(
-    String(packageId),
-    String(version)
-  );
+export default function PackageVersionPage({
+  packageData,
+  allVersions,
+  identifier,
+  version,
+}: PackageVersionPageProps) {
+  const activeVersion = packageData?.versions?.[0]?.version || version;
+  const title = packageData
+    ? `${packageData.name} v${activeVersion} (${packageData.identifier})`
+    : `${identifier}@${version}`;
+  const description =
+    packageData?.description ||
+    `Install ${identifier} v${activeVersion} with apm, the AIR Package Manager.`;
 
   return (
-    <Layout home>
-      <Head>
-        <title>
-          {siteTitle}: {packageId}
-        </title>
-      </Head>
-
-      <NavBar></NavBar>
-
-      <section className={styles.banner}>
-        <SearchBar></SearchBar>
-      </section>
-
-      <section className="contentContainer">
-        <PackageContent
-          packageData={data}
-          isLoading={isLoading}
-          isError={isError}
-        ></PackageContent>
-      </section>
+    <Layout title={title} description={description}>
+      <PackageContent
+        packageData={packageData ?? undefined}
+        allVersions={allVersions}
+        pinnedVersion={activeVersion}
+        isLoading={false}
+        isError={!packageData}
+      />
     </Layout>
   );
-};
+}
 
-export default PackagePage;
+export const getServerSideProps: GetServerSideProps<
+  PackageVersionPageProps
+> = async ({ params, res }) => {
+  const identifier =
+    typeof params?.packageId === "string" ? params.packageId : "";
+  const version = typeof params?.version === "string" ? params.version : "";
+
+  const { packageData, allVersions } =
+    identifier && version
+      ? await getPackageWithSelectedVersion(identifier, version)
+      : { packageData: null, allVersions: [] };
+
+  if (!packageData) {
+    res.statusCode = 404;
+  }
+
+  return {
+    props: {
+      packageData,
+      allVersions,
+      identifier,
+      version,
+    },
+  };
+};

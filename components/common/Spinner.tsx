@@ -1,3 +1,10 @@
-export default function Spinner() {
-  return <i className="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i>;
+import styles from "./Spinner.module.css";
+
+export default function Spinner({ label = "Loading" }: { label?: string }) {
+  return (
+    <div className={styles.wrap} role="status" aria-label={label}>
+      <span className={styles.ring} aria-hidden="true" />
+      <span className={styles.label}>{label}…</span>
+    </div>
+  );
 }

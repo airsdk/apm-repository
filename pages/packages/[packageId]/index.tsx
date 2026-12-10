@@ -1,44 +1,54 @@
-import Head from "next/head";
-import { useRouter } from "next/router";
-
-import Layout, { siteTitle } from "components/layout/Layout";
-import NavBar from "components/layout/NavBar";
+import type { GetServerSideProps } from "next";
+import Layout from "components/layout/Layout";
 import PackageContent from "components/packages/PackageContent";
-import SearchBar from "components/search/SearchBar";
+import { getPackageByIdentifier } from "lib/server/packages";
+import type { Package } from "types/model";
 
-import styles from "../index.module.css";
+interface PackagePageProps {
+  packageData: Package | null;
+  identifier: string;
+}
 
-import { findLatest } from "../../../lib/queries";
-
-const PackagePage = () => {
-  const router = useRouter();
-  const { packageId } = router.query;
-  const { data, isLoading, isError } = findLatest(String(packageId));
-  const siteTitleWithPackageId = siteTitle + (packageId ? ": " + packageId : "");
+export default function PackagePage({
+  packageData,
+  identifier,
+}: PackagePageProps) {
+  const title = packageData
+    ? `${packageData.name} (${packageData.identifier})`
+    : identifier || "Package";
+  const description =
+    packageData?.description ||
+    `Install ${identifier} with apm, the AIR Package Manager.`;
 
   return (
-    <Layout home>
-      <Head>
-        <title>
-          {siteTitleWithPackageId}
-        </title>
-      </Head>
-
-      <NavBar></NavBar>
-
-      <section className={styles.banner}>
-        <SearchBar></SearchBar>
-      </section>
-
-      <section className="contentContainer">
-        <PackageContent
-          packageData={data}
-          isLoading={isLoading}
-          isError={isError}
-        ></PackageContent>
-      </section>
+    <Layout title={title} description={description}>
+      <PackageContent
+        packageData={packageData ?? undefined}
+        isLoading={false}
+        isError={!packageData}
+      />
     </Layout>
   );
-};
+}
 
-export default PackagePage;
+export const getServerSideProps: GetServerSideProps<PackagePageProps> = async ({
+  params,
+  res,
+}) => {
+  const identifier =
+    typeof params?.packageId === "string" ? params.packageId : "";
+  const packageData = identifier
+    ? await getPackageByIdentifier(identifier)
+    : null;
+
+  if (!packageData) {
+    res.statusCode = 404;
+  }
+
+  return {
+    props: {
+      packageData,
+      identifier,
+    },
+  };
+};

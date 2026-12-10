@@ -1,5 +1,121 @@
-
 .container {
-  font-size: smaller;
+  min-width: 0;
 }
 
+.heading {
+  font-size: 1.15rem;
+  margin: 0 0 0.3rem;
+}
+
+.sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.25rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.activeRow {
+  background: var(--accent-soft);
+}
+
+.verCell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.verLink {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.verLink:hover {
+  text-decoration: underline;
+}
+
+.latestBadge,
+.viewingBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+.latestBadge {
+  background: var(--badge-src-bg);
+  color: var(--badge-src-text);
+}
+
+.viewingBadge {
+  background: var(--badge-swc-bg);
+  color: var(--badge-swc-text);
+}
+
+.statusPill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.statusPill[data-status="release"] {
+  background: var(--badge-src-bg);
+  color: var(--badge-src-text);
+}
+
+.statusPill[data-status="prerelease"] {
+  background: var(--badge-warn-bg);
+  color: var(--badge-warn-text);
+}
+
+.statusPill[data-status="discontinued"] {
+  background: var(--badge-ane-bg);
+  color: var(--badge-ane-text);
+}
+
+.dateCell {
+  white-space: nowrap;
+}
+
+.downloadsCell {
+  font-family: var(--font-mono, monospace);
+  color: var(--text-primary);
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
