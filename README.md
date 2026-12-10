@@ -1,15 +1,15 @@
 <p align="center">
-    <a href="https://repository.airsdk.dev" rel="noopener" target="_blank">
+    <a href="https://apm.airsdk.dev" rel="noopener" target="_blank">
         <img width="150" 
             src="https://raw.githubusercontent.com/airsdk/airsdk.dev/main/static/images/air-logo.png" 
             alt="AIR SDK logo">
     </a>
 </p>
 
-<h1 align="center">repository.airsdk.dev</h1>
+<h1 align="center">apm.airsdk.dev</h1>
 
 <div align="center">
-    Source for the repository.airsdk.dev site. Repository server backend for hosting packages for the `apm` client.
+    Source for the apm.airsdk.dev site. The apm documentation, client and repository server for hosting packages for the `apm` client.
 </div>
 
 ---
