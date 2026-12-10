@@ -27,7 +27,7 @@ const quickCards = [
     href: "/docs/templates",
     tag: "Scaffolding",
     title: "Project Templates",
-    desc: "Bootstrap complete AIR apps with apm init create from registry or GitHub.",
+    desc: "Bootstrap complete AIR apps with apm init create from repository or GitHub.",
   },
   {
     href: "/docs/generate",
@@ -39,7 +39,7 @@ const quickCards = [
     href: "/docs/creating-packages",
     tag: "Publishers",
     title: "Create & Publish Packages",
-    desc: "Build .airpackage bundles and publish ANEs, SWCs, or templates to the registry.",
+    desc: "Build .airpackage bundles and publish ANEs, SWCs, or templates to the repository.",
   },
   {
     href: "/docs/project-definition",

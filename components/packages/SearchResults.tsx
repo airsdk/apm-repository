@@ -141,7 +141,7 @@ export default function SearchResults({
           <h2 className={styles.emptyTitle}>No matching packages found</h2>
           <p className={styles.emptyDesc}>
             Try broadening your search terms, clearing the package type filter,
-            or browsing all packages in the registry.
+            or browsing all packages in the repository.
           </p>
           <div className={styles.emptyActions}>
             <Link href="/packages?page=1" className={styles.emptyBtn}>

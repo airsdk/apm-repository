@@ -58,7 +58,7 @@ export default function Layout({
                   height={28}
                 />
                 <span>
-                  <strong>apm</strong> · AIR Package Repository
+                  <strong>apm</strong> · AIR Package Manager
                 </span>
               </Link>
               <p className={styles.footerTagline}>

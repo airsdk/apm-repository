@@ -41,7 +41,7 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
             />
             <span className={styles.brandText}>
               <span className={styles.brandName}>apm</span>
-              <span className={styles.brandSub}>AIR Package Repository</span>
+              <span className={styles.brandSub}>AIR Package Manager</span>
             </span>
           </Link>
 

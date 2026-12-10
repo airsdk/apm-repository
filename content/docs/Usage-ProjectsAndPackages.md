@@ -686,7 +686,7 @@ Uninstall package : com.distriqt.IDFA
 
 ### Outdated
 
-This command will check the registry to see if any updates are available for the packages you currently have installed. 
+This command will check the repository to see if any updates are available for the packages you currently have installed. 
 
 For example, the following output indicates there is an update to the `com.distriqt.facebook.Core` package from the installed version of 9.3.1 to 9.3.2: 
 

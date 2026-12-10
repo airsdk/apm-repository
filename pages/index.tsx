@@ -177,7 +177,7 @@ export default function HomePage({ highlights }: HomePageProps) {
           <div className={styles.heroCopy}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowDot} aria-hidden="true" />
-              <span>AIR Package Manager &amp; Registry</span>
+              <span>AIR Package Manager &amp; Repository</span>
               <span className={styles.eyebrowSep} aria-hidden="true">·</span>
               <Link href="/docs/templates" className={styles.eyebrowLink}>
                 New: Project Templates →
@@ -191,7 +191,7 @@ export default function HomePage({ highlights }: HomePageProps) {
 
             <p className={styles.heroLead}>
               Discover and install ANEs, SWCs, ActionScript source libraries,
-              and project templates from one registry. Let <code>apm</code>{" "}
+              and project templates from one repository. Let <code>apm</code>{" "}
               resolve dependencies, manage build variants, and merge Android
               manifests &amp; iOS/macOS plists automatically.
             </p>
@@ -441,7 +441,7 @@ export default function HomePage({ highlights }: HomePageProps) {
           <div className="pageContainer">
             <div className={styles.spotlightHeader}>
               <div>
-                <span className={styles.sectionKicker}>Package Registry</span>
+                <span className={styles.sectionKicker}>Package Repository</span>
                 <h2 className={styles.sectionTitle}>Popular AIR Packages</h2>
               </div>
               <Link href="/packages?page=1" className={styles.viewAllLink}>

@@ -100,7 +100,7 @@ export default function PackagesPage({
               <h1 className={styles.title}>
                 {activeType === "template"
                   ? "AIR Project Templates"
-                  : "AIR Package Registry"}
+                  : "AIR Package Repository"}
               </h1>
               <p className={styles.subtitle}>
                 {activeType === "template"
