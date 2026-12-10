@@ -5,8 +5,16 @@ interface PackageIconProps {
   size?: "sm" | "md" | "lg";
 }
 
+const ICON_MAP: Record<string, string> = {
+  ane: "/images/icon-ane.svg",
+  swc: "/images/icon-swc.svg",
+  src: "/images/icon-src.svg",
+  template: "/images/icon-template.svg",
+};
+
 export default function PackageIcon({ type, size = "md" }: PackageIconProps) {
   const normalized = (type || "swc").toLowerCase();
+  const src = ICON_MAP[normalized] ?? ICON_MAP.swc;
 
   return (
     <span
@@ -14,26 +22,7 @@ export default function PackageIcon({ type, size = "md" }: PackageIconProps) {
       data-type={normalized}
       aria-hidden="true"
     >
-      {normalized === "ane" ? (
-        <img className={styles.img} src="/images/icon-ane.png" alt="" />
-      ) : normalized === "template" ? (
-        <img className={styles.img} src="/images/icon-template.svg" alt="" />
-      ) : normalized === "src" ? (
-        <svg
-          className={styles.svg}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-      ) : (
-        <img className={styles.img} src="/images/icon-swc.png" alt="" />
-      )}
+      <img className={styles.img} src={src} alt="" />
     </span>
   );
 }

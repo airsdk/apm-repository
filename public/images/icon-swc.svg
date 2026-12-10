@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="boxTop" x1="32" y1="7" x2="32" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="boxFront" x1="32" y1="17" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="labelBg" x1="46.5" y1="14.5" x2="46.5" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <clipPath id="labelStripeClip">
+      <path d="M39.8 14.5 H53.2 A2.8 2.8 0 0 1 56 17.3 V21.5 H37 V17.3 A2.8 2.8 0 0 1 39.8 14.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 3D Box Top Flap -->
+  <path d="M11 7 H53 L60 17 H4 Z" fill="url(#boxTop)"/>
+
+  <!-- Center Packing Tape (Top) -->
+  <path d="M28.5 7 H35.5 L36.5 17 H27.5 Z" fill="#1d4ed8" opacity="0.6"/>
+
+  <!-- Box Front Face -->
+  <path d="M4 17 H60 V55 A3 3 0 0 1 57 58 H7 A3 3 0 0 1 4 55 Z" fill="url(#boxFront)"/>
+
+  <!-- Subtle Top Edge Highlight -->
+  <line x1="4" y1="17.5" x2="60" y2="17.5" stroke="#93c5fd" stroke-width="0.9" opacity="0.5"/>
+
+  <!-- Center Packing Tape (Front Tabs) -->
+  <rect x="27.5" y="17" width="9" height="7" rx="1" fill="#1e3a8a" opacity="0.55"/>
+  <rect x="27.5" y="51.5" width="9" height="6.5" fill="#1e3a8a" opacity="0.45"/>
+
+  <!-- AIR Mark (Left Side) -->
+  <g transform="translate(6.6, 24.4) scale(0.142)">
+    <path
+      fill="#ffffff"
+      fill-rule="nonzero"
+      d="M 91.449 135.972 C 74.827 131.513 64.962 114.426 69.413 97.803 C 73.871 81.178 90.959 71.314 107.575 75.766 C 124.206 80.225 134.07 97.31 129.618 113.935 C 125.16 130.558 108.074 140.422 91.449 135.972 M 168.595 130.215 C 168.104 129.549 167.329 128.614 166.45 127.707 C 157.317 118.338 150.491 107.271 146.813 95.012 C 146.646 94.441 146.477 93.867 146.322 93.303 C 146.167 92.724 146.026 92.141 145.885 91.556 C 142.946 79.107 143.302 66.103 146.544 53.426 C 146.544 53.426 147.041 51.329 147.169 50.469 C 149.887 34.45 140.028 18.7 124.017 14.41 C 107.711 10.039 90.986 19.186 85.653 34.968 C 85.431 35.552 84.987 37.046 84.98 37.065 C 81.47 49.493 75.384 60.784 66.77 70.016 C 57.001 80.278 44.566 87.574 30.626 91.313 C 13.646 95.859 3.56 113.343 8.112 130.329 C 12.672 147.308 30.121 157.396 47.114 152.835 C 59.791 149.601 72.795 149.239 85.243 152.178 C 85.829 152.326 86.407 152.467 86.986 152.62 C 87.569 152.775 88.141 152.944 88.719 153.113 C 100.973 156.783 112.047 163.602 121.415 172.748 C 122.558 173.898 123.553 174.705 124.481 175.363 C 137.062 184.953 154.971 184.213 166.443 172.748 C 178.082 161.107 178.755 142.722 168.595 130.215"
+    />
+  </g>
+
+  <!-- Library Label Sticker (Right Side) -->
+  <rect x="37" y="14.5" width="19" height="37.5" rx="2.8" fill="url(#labelBg)"/>
+
+  <!-- Diagonal Caution Stripes on Label Top -->
+  <g clip-path="url(#labelStripeClip)" fill="#1e293b">
+    <path d="M35 22 L41 14 H44 L38 22 Z"/>
+    <path d="M41.5 22 L47.5 14 H50.5 L44.5 22 Z"/>
+    <path d="M48 22 L54 14 H57 L51 22 Z"/>
+    <path d="M54.5 22 L60.5 14 H63.5 L57.5 22 Z"/>
+  </g>
+
+  <!-- Crisp Label Header Bar ("SWC" / Library Tag) -->
+  <rect x="39.5" y="25" width="14" height="3.2" rx="1" fill="#1e293b"/>
+  <rect x="39.5" y="30" width="10.5" height="2.4" rx="1" fill="#1e293b" opacity="0.85"/>
+
+  <!-- Label Spec Lines -->
+  <rect x="39.5" y="36.5" width="14" height="1.8" rx="0.9" fill="#92400e" opacity="0.65"/>
+  <rect x="39.5" y="40.5" width="12" height="1.8" rx="0.9" fill="#92400e" opacity="0.55"/>
+  <rect x="39.5" y="44.5" width="13.5" height="1.8" rx="0.9" fill="#92400e" opacity="0.55"/>
+  <rect x="39.5" y="48.5" width="8.5" height="1.8" rx="0.9" fill="#92400e" opacity="0.45"/>
+</svg>
