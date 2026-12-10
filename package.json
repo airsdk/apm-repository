@@ -9,7 +9,10 @@
     "build": "next build",
     "start": "next start",
     "generate": "prisma generate",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "vitest run tests/unit tests/api",
+    "test:watch": "vitest tests/unit tests/api",
+    "test:live": "vitest run tests/live"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.4.2",
@@ -38,7 +41,8 @@
     "prisma": "^7.4.2",
     "swr": "^2.1.5",
     "ts-node": "^10.9.1",
-    "typescript": "^5.1.6"
+    "typescript": "^5.1.6",
+    "vitest": "^3.2.7"
   },
   "prisma": {
     "seed": "ts-node --esm prisma/seed.ts"
