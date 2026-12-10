@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -47,6 +48,43 @@ export default function PackagesPage({
   result,
 }: PackagesPageProps) {
   const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [pendingType, setPendingType] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleStart = (url: string) => {
+      const [pathname, search = ""] = url.split("?");
+      if (pathname === "/packages") {
+        const params = new URLSearchParams(search);
+        const rawType = (params.get("type") || "all").toLowerCase();
+        const nextType = TYPE_FILTERS.some((t) => t.id === rawType)
+          ? rawType
+          : "all";
+        const willShowResults =
+          Boolean(params.get("q")?.trim()) ||
+          nextType !== "all" ||
+          Boolean(params.get("page"));
+        setPendingType(nextType);
+        setIsNavigating(willShowResults);
+      }
+    };
+
+    const handleDone = () => {
+      setIsNavigating(false);
+      setPendingType(null);
+    };
+
+    router.events.on("routeChangeStart", handleStart);
+    router.events.on("routeChangeComplete", handleDone);
+    router.events.on("routeChangeError", handleDone);
+    return () => {
+      router.events.off("routeChangeStart", handleStart);
+      router.events.off("routeChangeComplete", handleDone);
+      router.events.off("routeChangeError", handleDone);
+    };
+  }, [router.events]);
+
+  const displayedType = pendingType ?? activeType;
   const hasResults = result !== null;
 
   const buildUrl = (overrides: {
@@ -98,12 +136,12 @@ export default function PackagesPage({
           <div className={styles.bannerInner}>
             <div>
               <h1 className={styles.title}>
-                {activeType === "template"
+                {displayedType === "template"
                   ? "AIR Project Templates"
                   : "AIR Package Repository"}
               </h1>
               <p className={styles.subtitle}>
-                {activeType === "template"
+                {displayedType === "template"
                   ? "Bootstrap a complete AIR project with apm init create <identifier>."
                   : "Search native extensions, compiled SWC libraries, ActionScript source packages, and starter templates."}
               </p>
@@ -123,7 +161,7 @@ export default function PackagesPage({
               aria-label="Filter by package type"
             >
               {TYPE_FILTERS.map((filter) => {
-                const isActive = activeType === filter.id;
+                const isActive = displayedType === filter.id;
                 const href = buildUrl({
                   type: filter.id,
                   page:
@@ -143,22 +181,27 @@ export default function PackagesPage({
             </nav>
           </div>
         </div>
+        {isNavigating && (
+          <div className={styles.progressTrack} aria-hidden="true">
+            <div className={styles.progressBar} />
+          </div>
+        )}
       </section>
 
       <section className={`pageContainer ${styles.resultsSection}`}>
-        {hasResults ? (
+        {hasResults || isNavigating ? (
           <SearchResults
             query={query || undefined}
-            typeFilter={activeType}
-            packages={result.packages}
-            total={result.total}
-            page={result.page}
-            pageSize={result.pageSize}
-            totalPages={result.totalPages}
-            sort={result.sort}
+            typeFilter={displayedType}
+            packages={result?.packages}
+            total={result?.total}
+            page={result?.page}
+            pageSize={result?.pageSize}
+            totalPages={result?.totalPages}
+            sort={result?.sort ?? sort}
             onSortChange={handleSortChange}
             buildPageHref={(targetPage) => buildUrl({ page: targetPage })}
-            isLoading={false}
+            isLoading={isNavigating}
             isError={false}
           />
         ) : (

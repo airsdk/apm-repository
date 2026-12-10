@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -25,6 +26,27 @@ export default function TagPackagesPage({
   result,
 }: TagPackagesPageProps) {
   const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  useEffect(() => {
+    const handleStart = (url: string) => {
+      if (url.startsWith("/tags/")) {
+        setIsNavigating(true);
+      }
+    };
+    const handleDone = () => {
+      setIsNavigating(false);
+    };
+
+    router.events.on("routeChangeStart", handleStart);
+    router.events.on("routeChangeComplete", handleDone);
+    router.events.on("routeChangeError", handleDone);
+    return () => {
+      router.events.off("routeChangeStart", handleStart);
+      router.events.off("routeChangeComplete", handleDone);
+      router.events.off("routeChangeError", handleDone);
+    };
+  }, [router.events]);
 
   const buildUrl = (overrides: {
     page?: number;
@@ -79,7 +101,7 @@ export default function TagPackagesPage({
           sort={result.sort}
           onSortChange={handleSortChange}
           buildPageHref={(targetPage) => buildUrl({ page: targetPage })}
-          isLoading={false}
+          isLoading={isNavigating}
           isError={false}
         />
       </section>

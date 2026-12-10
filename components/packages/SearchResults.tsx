@@ -44,12 +44,24 @@ export default function SearchResults({
     return (
       <div
         className={styles.skeletonList}
+        role="status"
         aria-busy="true"
         aria-label="Loading packages"
       >
-        {[0, 1, 2, 3].map((n) => (
+        <div className={styles.skeletonToolbar}>
+          <div className={styles.skeletonSummary} />
+          <div className={styles.skeletonSort} />
+        </div>
+        {[0, 1, 2, 3, 4].map((n) => (
           <div key={n} className={styles.skeletonCard}>
-            <div className={styles.skeletonTitle} />
+            <div className={styles.skeletonTop}>
+              <div className={styles.skeletonIcon} />
+              <div className={styles.skeletonHeadText}>
+                <div className={styles.skeletonTitle} />
+                <div className={styles.skeletonId} />
+              </div>
+              <div className={styles.skeletonCmd} />
+            </div>
             <div className={styles.skeletonLine} />
             <div className={styles.skeletonLineShort} />
           </div>
