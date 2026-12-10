@@ -35,7 +35,8 @@ describe.runIf(Boolean(BASE_URL))("Live APM Repository API Smoke Tests", () => {
   it("GET /api/packages/:id and /latest match contract for a published package", async () => {
     const listRes = await fetch(`${BASE_URL}/api/packages`);
     const list = await listRes.json();
-    if (!Array.isArray(list) || list.length === 0) return;
+    expect(Array.isArray(list)).toBe(true);
+    expect(list.length).toBeGreaterThan(0);
 
     const firstId = list[0].identifier;
 
