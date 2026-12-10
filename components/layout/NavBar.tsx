@@ -9,11 +9,34 @@ interface NavBarProps {
   showSearch?: boolean;
 }
 
-const navItems = [
-  { href: "/packages", label: "Packages", match: (p: string, q: string) => p.startsWith("/packages") && q !== "template" },
-  { href: "/packages?type=template", label: "Templates", match: (p: string, q: string) => p === "/packages" && q === "template" },
-  { href: "/docs", label: "Docs", match: (p: string) => p.startsWith("/docs") && p !== "/docs/quick-start" },
-  { href: "/docs/quick-start", label: "Quick Start", match: (p: string) => p === "/docs/quick-start" },
+export const navItems = [
+  {
+    href: "/packages",
+    label: "Packages",
+    match: (p: string, type: string) =>
+      p.startsWith("/packages") && type !== "template",
+  },
+  {
+    href: "/packages?type=template",
+    label: "Templates",
+    match: (p: string, type: string) =>
+      p === "/packages" && type === "template",
+  },
+  {
+    href: "/docs",
+    label: "Docs",
+    match: (p: string, _type: string, slug: string) =>
+      p.startsWith("/docs") &&
+      p !== "/docs/quick-start" &&
+      !(p === "/docs/[slug]" && slug === "quick-start"),
+  },
+  {
+    href: "/docs/quick-start",
+    label: "Quick Start",
+    match: (p: string, _type: string, slug: string) =>
+      p === "/docs/quick-start" ||
+      (p === "/docs/[slug]" && slug === "quick-start"),
+  },
 ];
 
 export default function NavBar({ showSearch = true }: NavBarProps) {
@@ -22,6 +45,8 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
 
   const typeParam =
     typeof router.query.type === "string" ? router.query.type : "";
+  const slugParam =
+    typeof router.query.slug === "string" ? router.query.slug : "";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -48,7 +73,11 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
           <nav className={styles.nav} aria-label="Primary">
             <ul className={styles.navList}>
               {navItems.map((item) => {
-                const isActive = item.match(router.pathname, typeParam);
+                const isActive = item.match(
+                  router.pathname,
+                  typeParam,
+                  slugParam
+                );
                 return (
                   <li key={item.href}>
                     <Link
@@ -148,7 +177,11 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
             <nav aria-label="Mobile">
               <ul className={styles.mobileList}>
                 {navItems.map((item) => {
-                  const isActive = item.match(router.pathname, typeParam);
+                  const isActive = item.match(
+                  router.pathname,
+                  typeParam,
+                  slugParam
+                );
                   return (
                     <li key={item.href}>
                       <Link
