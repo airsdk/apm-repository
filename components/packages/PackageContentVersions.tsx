@@ -3,6 +3,14 @@ import DateDisplay from "components/common/Date";
 import type { Package, PackageVersion } from "types/model";
 import styles from "./PackageContentVersions.module.css";
 
+export function findLatestStableVersion(
+  versions: PackageVersion[]
+): PackageVersion | undefined {
+  return versions.find(
+    (v) => v.status !== "prerelease" && v.status !== "discontinued"
+  );
+}
+
 export default function PackageContentVersions({
   packageData,
   allVersions,
@@ -17,6 +25,7 @@ export default function PackageContentVersions({
       ? allVersions
       : packageData?.versions ?? [];
   const activeVersion = selectedVersion ?? packageData?.versions?.[0]?.version;
+  const latestRelease = findLatestStableVersion(versions);
 
   if (versions.length === 0) {
     return (
@@ -47,7 +56,7 @@ export default function PackageContentVersions({
           <tbody>
             {versions.map((ver, idx) => {
               const isCurrent = ver.version === activeVersion;
-              const isLatest = idx === 0 && ver.status !== "prerelease" && ver.status !== "discontinued";
+              const isLatest = latestRelease !== undefined && ver === latestRelease;
               const status = ver.status || "release";
 
               return (
