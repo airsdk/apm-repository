@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Raw brand & palette tokens */
   --brand-red: #ed1c23;
@@ -95,39 +95,7 @@
   accent-color: var(--accent);
 }
 
-/* Fallback for browsers without light-dark() */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg-page: var(--bg-page-dark);
-    --bg-subtle: var(--bg-subtle-dark);
-    --bg-elevated: var(--bg-elevated-dark);
-    --bg-muted: var(--bg-muted-dark);
-    --text-primary: var(--text-primary-dark);
-    --text-secondary: var(--text-secondary-dark);
-    --text-muted: var(--text-muted-dark);
-    --border: var(--border-dark);
-    --border-strong: var(--border-strong-dark);
-    --accent-text: var(--accent-text-dark);
-    --accent-soft: var(--accent-soft-dark);
-    --accent-border: var(--accent-border-dark);
-    --shadow-sm: var(--shadow-sm-dark);
-    --shadow-md: var(--shadow-md-dark);
-    --shadow-lg: var(--shadow-lg-dark);
-
-    --badge-ane-bg: rgba(255, 92, 98, 0.16);
-    --badge-ane-text: #ff7b80;
-    --badge-swc-bg: rgba(96, 165, 250, 0.16);
-    --badge-swc-text: #93c5fd;
-    --badge-src-bg: rgba(52, 211, 153, 0.16);
-    --badge-src-text: #6ee7b7;
-    --badge-template-bg: rgba(167, 139, 250, 0.18);
-    --badge-template-text: #c4b5fd;
-    --badge-warn-bg: rgba(251, 191, 36, 0.16);
-    --badge-warn-text: #fcd34d;
-  }
-}
-
-/* Modern light-dark() tokens */
+/* Modern light-dark() tokens (driven by color-scheme on :root / :root[data-theme]) */
 @supports (color: light-dark(white, black)) {
   :root {
     --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
@@ -181,6 +149,17 @@
   --shadow-sm: var(--shadow-sm-dark);
   --shadow-md: var(--shadow-md-dark);
   --shadow-lg: var(--shadow-lg-dark);
+
+  --badge-ane-bg: rgba(255, 92, 98, 0.16);
+  --badge-ane-text: #ff7b80;
+  --badge-swc-bg: rgba(96, 165, 250, 0.16);
+  --badge-swc-text: #93c5fd;
+  --badge-src-bg: rgba(52, 211, 153, 0.16);
+  --badge-src-text: #6ee7b7;
+  --badge-template-bg: rgba(167, 139, 250, 0.18);
+  --badge-template-text: #c4b5fd;
+  --badge-warn-bg: rgba(251, 191, 36, 0.16);
+  --badge-warn-text: #fcd34d;
 }
 
 /* Base Reset & Typography */

@@ -4,30 +4,11 @@ import styles from "./ThemeToggle.module.css";
 type Theme = "light" | "dark";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") {
-      setTheme(attr);
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    setTheme(mediaQuery.matches ? "dark" : "light");
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      const explicit = document.documentElement.getAttribute("data-theme");
-      if (explicit === "light" || explicit === "dark") {
-        return;
-      }
-      setTheme(event.matches ? "dark" : "light");
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
+    setTheme(attr === "dark" ? "dark" : "light");
   }, []);
 
   const toggle = () => {
