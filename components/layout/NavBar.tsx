@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import SearchBar from "components/search/SearchBar";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./NavBar.module.css";
-
-interface NavBarProps {
-  showSearch?: boolean;
-}
 
 export const navItems = [
   {
@@ -39,7 +34,7 @@ export const navItems = [
   },
 ];
 
-export default function NavBar({ showSearch = true }: NavBarProps) {
+export default function NavBar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -95,12 +90,6 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
         </div>
 
         <div className={styles.right}>
-          {showSearch && (
-            <div className={styles.searchWrap}>
-              <SearchBar variant="header" />
-            </div>
-          )}
-
           <a
             href="https://github.com/airsdk/apm"
             target="_blank"
@@ -169,11 +158,6 @@ export default function NavBar({ showSearch = true }: NavBarProps) {
       {menuOpen && (
         <div id="mobile-nav" className={styles.mobileDrawer}>
           <div className="pageContainer">
-            {showSearch && (
-              <div className={styles.mobileSearch}>
-                <SearchBar variant="page" />
-              </div>
-            )}
             <nav aria-label="Mobile">
               <ul className={styles.mobileList}>
                 {navItems.map((item) => {

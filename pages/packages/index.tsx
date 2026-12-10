@@ -129,7 +129,6 @@ export default function PackagesPage({
     <Layout
       title={pageTitle}
       description="Search and browse AIR Native Extensions (ANEs), SWC libraries, ActionScript source libraries, and project templates."
-      showNavSearch={false}
     >
       <section className={styles.banner}>
         <div className="pageContainer">

@@ -11,7 +11,6 @@ interface LayoutProps {
   children: React.ReactNode;
   title?: string;
   description?: string;
-  showNavSearch?: boolean;
   home?: boolean;
 }
 
@@ -19,11 +18,8 @@ export default function Layout({
   children,
   title,
   description = siteDescription,
-  showNavSearch,
-  home,
 }: LayoutProps) {
   const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
-  const shouldShowSearch = showNavSearch ?? !home;
 
   return (
     <div className={styles.wrapper}>
@@ -40,7 +36,7 @@ export default function Layout({
         Skip to main content
       </a>
 
-      <NavBar showSearch={shouldShowSearch} />
+      <NavBar />
 
       <main id="main-content" className={styles.main}>
         {children}
