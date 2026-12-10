@@ -1,4 +1,4 @@
-import type { GetServerSideProps } from "next";
+import type { GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "components/layout/Layout";
 import SearchBar from "components/search/SearchBar";
@@ -615,9 +615,10 @@ export default function HomePage({ highlights }: HomePageProps) {
   );
 }
 
-export const getServerSideProps: GetServerSideProps<HomePageProps> = async () => {
+export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
   const highlights = await getRepositoryHighlights();
   return {
     props: { highlights },
+    revalidate: highlights.totalPackages > 0 ? 300 : 10,
   };
 };

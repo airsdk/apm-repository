@@ -1,5 +1,5 @@
 import prisma from "lib/prisma";
-import { processPackageData, processPackageDataArray } from "lib/utils/processPackageData";
+import { processPackageData } from "lib/utils/processPackageData";
 import { buildPackageTypeWhere } from "lib/utils/packageTypeFilter";
 import type { Package } from "types/model";
 
@@ -30,7 +30,6 @@ export function parsePageNumber(raw: unknown): number {
 
 export interface RepositoryHighlights {
   totalPackages: number;
-  totalTemplates: number;
   totalDownloads: number;
   popularPackages: Package[];
   templates: Package[];
@@ -58,14 +57,43 @@ function serialize<T>(value: T): T {
 }
 
 export async function getRepositoryHighlights(): Promise<RepositoryHighlights> {
+  const highlightSelect = {
+    name: true,
+    description: true,
+    identifier: true,
+    url: true,
+    docUrl: true,
+    type: true,
+    published: true,
+    publishedAt: true,
+    purchaseUrl: true,
+    publisher: { select: { name: true, url: true } },
+    analytics: {
+      select: { downloads: true, installs: true, uninstalls: true },
+    },
+    versions: {
+      where: {
+        published: true,
+        status: { notIn: ["prerelease", "discontinued"] },
+      },
+      orderBy: { publishedAt: "desc" as const },
+      take: 1,
+      select: {
+        version: true,
+        published: true,
+        status: true,
+        publishedAt: true,
+        sourceUrl: true,
+        checksum: true,
+      },
+    },
+  };
+
   try {
-    const [totalPackages, totalTemplates, analyticsAgg, popularRaw, templatesRaw] =
+    const [totalPackages, analyticsAgg, popularRaw, templatesRaw] =
       await Promise.all([
         prisma.package.count({
           where: { published: true, type: { not: "template" } },
-        }),
-        prisma.package.count({
-          where: { published: true, type: "template" },
         }),
         prisma.analytics.aggregate({
           _sum: { downloads: true },
@@ -90,19 +118,7 @@ export async function getRepositoryHighlights(): Promise<RepositoryHighlights> {
               },
             },
           },
-          include: {
-            publisher: { select: { name: true, url: true } },
-            analytics: true,
-            tags: true,
-            versions: {
-              where: {
-                published: true,
-                status: { notIn: ["prerelease", "discontinued"] },
-              },
-              orderBy: { publishedAt: "desc" },
-              take: 1,
-            },
-          },
+          select: highlightSelect,
           orderBy: [
             { analytics: { downloads: "desc" } },
             { publishedAt: "desc" },
@@ -120,47 +136,37 @@ export async function getRepositoryHighlights(): Promise<RepositoryHighlights> {
               },
             },
           },
-          include: {
-            publisher: { select: { name: true, url: true } },
-            analytics: true,
-            tags: true,
-            versions: {
-              where: {
-                published: true,
-                status: { notIn: ["prerelease", "discontinued"] },
-              },
-              orderBy: { publishedAt: "desc" },
-              take: 1,
-            },
-          },
+          select: highlightSelect,
           orderBy: { publishedAt: "desc" },
           take: 4,
         }),
       ]);
 
-    const stripHeavyFields = (pkgs: Package[]): Package[] =>
-      pkgs.map((pkg) => ({
-        ...pkg,
+    const toHighlightPackages = (
+      rows: typeof popularRaw
+    ): Package[] =>
+      rows.map((row) => ({
+        ...row,
         readme: null,
-        versions: (pkg.versions || []).map((v) => ({ ...v, changelog: null })),
+        tags: [],
+        publishedAt: row.publishedAt.toISOString(),
+        versions: row.versions.map((v) => ({
+          ...v,
+          changelog: null,
+          publishedAt: v.publishedAt.toISOString(),
+        })),
       }));
 
     return {
       totalPackages,
-      totalTemplates,
       totalDownloads: analyticsAgg._sum.downloads ?? 0,
-      popularPackages: stripHeavyFields(
-        serialize(processPackageDataArray(popularRaw))
-      ),
-      templates: stripHeavyFields(
-        serialize(processPackageDataArray(templatesRaw))
-      ),
+      popularPackages: toHighlightPackages(popularRaw),
+      templates: toHighlightPackages(templatesRaw),
     };
   } catch (err) {
     console.warn("Could not load repository highlights from DB:", err);
     return {
       totalPackages: 0,
-      totalTemplates: 0,
       totalDownloads: 0,
       popularPackages: [],
       templates: [],
