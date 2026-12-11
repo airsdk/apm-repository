@@ -13,6 +13,7 @@ import {
   type PackageSortOption,
   type PaginatedPackagesResult,
 } from "lib/server/packages";
+import { trackSearch } from "lib/gtag";
 import styles from "./index.module.css";
 
 const TYPE_FILTERS = [
@@ -86,6 +87,12 @@ export default function PackagesPage({
 
   const displayedType = pendingType ?? activeType;
   const hasResults = result !== null;
+
+  useEffect(() => {
+    if (query) {
+      trackSearch(query, activeType);
+    }
+  }, [query, activeType]);
 
   const buildUrl = (overrides: {
     q?: string;
